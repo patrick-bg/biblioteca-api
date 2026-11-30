@@ -14,6 +14,7 @@ export class LivroResumoCard {
     id!: string;
     titulo!: string;
     urlCapa!: string | null;
+    editora!: string;
     nota!: number | null;
     paginasLidas!: number;
     paginasTotais!: number;
@@ -37,6 +38,16 @@ export class LidosGeneroResumo{
     lidos!: number;
 }
 
+export class AnoResumo{
+    ano!: number;
+    quantidade!: number;
+}
+
+export class EditoraResumo{
+    editora!: string;
+    quantidade!: number;
+}
+
 export class Dashboard{
     ano!: number;
     resumo!: ResumoLeituras;
@@ -50,6 +61,9 @@ export class Dashboard{
     estantePorGenero!: ContagemResumo<string>[];
     estantePorGeneroAutor!: ContagemResumo<string>[];
     estantePorFormato!: ContagemResumo<string>[];
+    estantePorEditora!: EditoraResumo[];
     estantePorIdioma!: ContagemResumo<string>[];
     estantePorPaisAutor!: ContagemResumo<string>[];
+    anosComLivrosPublicados!: AnoResumo[];
+    anosComLivrosMaisLidos!: AnoResumo[];
 }

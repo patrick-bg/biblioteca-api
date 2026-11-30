@@ -24,7 +24,10 @@ public record Dashboard(
         List<ContagemResumo<GeneroLivro>> estantePorGenero,
         List<ContagemResumo<GeneroAutor>> estantePorGeneroAutor,
         List<ContagemResumo<FormatoLivro>> estantePorFormato,
+        List<EditoraResumo> estantePorEditora,
         List<ContagemResumo<IdiomaLivro>> estantePorIdioma,
-        List<ContagemResumo<PaisOrigemAutor>> estantePorPaisAutor
+        List<ContagemResumo<PaisOrigemAutor>> estantePorPaisAutor,
+        List<AnoResumo> anosComLivrosPublicados,
+        List<AnoResumo> anosComLivrosMaisLidos
 ) {
 }

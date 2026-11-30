@@ -1,5 +1,6 @@
 package io.github.patrickbg.bibliotecaapi.dominio.dashboard;
 
+import io.github.patrickbg.bibliotecaapi.dominio.dashboard.dto.AnoResumo;
 import io.github.patrickbg.bibliotecaapi.dominio.dashboard.dto.ContagemResumo;
 import io.github.patrickbg.bibliotecaapi.dominio.dashboard.dto.Dashboard;
 import io.github.patrickbg.bibliotecaapi.dominio.dashboard.dto.ResumoLeituras;
@@ -13,6 +14,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.Year;
 import java.time.YearMonth;
+import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
@@ -77,12 +79,16 @@ public class DashboardService {
         var estantePorGenero = livroRepository.contarEstantePorGenero();
         var estantePorGeneroAutor = livroRepository.contarEstantePorGeneroAutor();
         var estantePorFormato = livroRepository.contarEstantePorFormato();
+        var estantePorEditora = livroRepository.contarEstantePorEditora(PageRequest.of(0, 5));
         var estantePorIdioma = livroRepository.contarEstantePorIdioma();
-        var estantePorPaisAutor = livroRepository.contarEstantePorPaisAutor();
+        var estantePorPaisAutor = livroRepository.contarEstantePorPaisAutor(PageRequest.of(0, 10));
         var leiturasAtuais = livroRepository.buscarLeiturasAtuais();
         var leiturasFinalizadasNoAno = livroRepository.buscarLivrosLidosNoPeriodo(inicioAno, fimAno);
         var livrosNotaCinco = livroRepository.buscarLivrosNotaCinco();
         var livrosBacklog = livroRepository.buscarLivrosBacklog();
+        var anosComMaisLivrosPublicados = livroRepository.contarTopAnosPublicacao(PageRequest.of(0, 5));
+        var anosComLivrosMaisLidos = livroRepository.anosComLivrosMaisLidos(PageRequest.of(0, 5));
+
 
         return new Dashboard(
                 anoDashboardAtual,
@@ -97,8 +103,11 @@ public class DashboardService {
                 estantePorGenero,
                 estantePorGeneroAutor,
                 estantePorFormato,
+                estantePorEditora,
                 estantePorIdioma,
-                estantePorPaisAutor
+                estantePorPaisAutor,
+                anosComMaisLivrosPublicados,
+                anosComLivrosMaisLidos
         );
     }
 
