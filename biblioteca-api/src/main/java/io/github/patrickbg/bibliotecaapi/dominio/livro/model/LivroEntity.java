@@ -1,6 +1,7 @@
 package io.github.patrickbg.bibliotecaapi.dominio.livro.model;
 
 import io.github.patrickbg.bibliotecaapi.dominio.autor.model.AutorEntity;
+import io.github.patrickbg.bibliotecaapi.dominio.saga.model.SagaEntity;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -81,6 +82,13 @@ public class LivroEntity {
     @JdbcTypeCode(SqlTypes.VARBINARY)
     @Column(name = "capa")
     private byte[] capa;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "saga_id")
+    private SagaEntity saga;
+
+    @Column(name = "volume_saga")
+    private Integer volumeSaga;
 
     @PrePersist
     @PreUpdate

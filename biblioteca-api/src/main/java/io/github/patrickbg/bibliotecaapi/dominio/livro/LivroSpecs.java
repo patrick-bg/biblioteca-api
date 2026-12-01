@@ -31,6 +31,15 @@ public class LivroSpecs {
         };
     }
 
+    public static Specification<LivroEntity> sagaEqual(UUID sagaId) {
+        return (root, query, criteriaBuilder) -> {
+            if(sagaId == null) {
+                return null;
+            }
+            return criteriaBuilder.equal(root.get("saga").get("id"), sagaId);
+        };
+    }
+
     public static Specification<LivroEntity> paisEqual(String paisOrigem) {
         return (root, query, criteriaBuilder) -> {
             if (paisOrigem == null) {

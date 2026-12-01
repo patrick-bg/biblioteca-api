@@ -16,6 +16,8 @@ export class DadosLivroForm {
     nota?: number | null;
     lidoEm?: string;
     urlCapa?: string | null;
+    sagaId?: string;
+    volumeSaga?: number;
 }
 
 export class DetalhesLivros{
@@ -36,6 +38,9 @@ export class DetalhesLivros{
     lidoEm?: string;
     urlCapa?: string | null;
     autorNome?: string | null;
+    sagaId?: string | null;
+    sagaNome?: string | null;
+    volumeSaga?: number | null;
 }
 
 export class FiltroLivro{

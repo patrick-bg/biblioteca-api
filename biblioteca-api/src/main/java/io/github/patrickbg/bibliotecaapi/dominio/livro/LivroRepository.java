@@ -329,6 +329,12 @@ public interface LivroRepository
 """, nativeQuery = true)
     List<AnoResumo> anosComLivrosMaisLidos(Pageable pageable);
 
+    // Usado no cadastro (POST): verifica se já existe algum livro na saga com esse volume
+    boolean existsBySagaIdAndVolumeSaga(UUID sagaId, Integer volumeSaga);
+
+    // Usado na edição (PUT): verifica o mesmo, mas ignora o próprio livro que está sendo editado
+    boolean existsBySagaIdAndVolumeSagaAndIdNot(UUID sagaId, Integer volumeSaga, UUID livroId);
+
 }
 
 

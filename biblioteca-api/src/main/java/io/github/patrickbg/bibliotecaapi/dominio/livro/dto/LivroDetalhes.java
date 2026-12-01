@@ -26,6 +26,9 @@ public record LivroDetalhes(
         YearMonth lidoEm,
         String autorNome,
         String autorId,
-        String urlCapa
+        String urlCapa,
+        String sagaId,
+        String sagaNome,
+        Integer volumeSaga
 ) {
 }

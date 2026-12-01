@@ -16,9 +16,9 @@ public class LivroValidator {
     @Autowired
     private LivroRepository livroRepository;
 
-    public ValidationResult validar (LivroForm form, UUID uuid){
+    public ValidationResult validar (LivroForm form, UUID livroId){
         var result = ValidationResult.novo();
-        var isListaNaoVazia = !livroRepository.findByTituloAndNotId(form.titulo(), uuid).isEmpty();
+        var isListaNaoVazia = !livroRepository.findByTituloAndNotId(form.titulo(), livroId).isEmpty();
         if(isListaNaoVazia){
             result.add(new CampoInvalido("titulo", "Já cadastrado"));
         }
@@ -66,6 +66,20 @@ public class LivroValidator {
                         result.add(new CampoInvalido("paginasLidas", "Para marcar como LIDO, o número de páginas lidas deve ser igual ao total."));
                     }
                 }
+            }
+        }
+
+        if(form.sagaId() == null && form.volumeSaga() != null){
+            result.add(new CampoInvalido("volumeSaga", "Não é possível informar o volume sem selecionar uma saga"));
+        }
+
+        if(form.sagaId() != null && form.volumeSaga() != null){
+            boolean volumeDuplicado = (livroId == null)
+                    ? livroRepository.existsBySagaIdAndVolumeSaga(form.sagaId(), form.volumeSaga())
+                    : livroRepository.existsBySagaIdAndVolumeSagaAndIdNot(form.sagaId(),form.volumeSaga(),livroId);
+
+            if(volumeDuplicado){
+                result.add(new CampoInvalido("volumeSaga", "Já existe um livro cadastrado com este volume nesta saga."));
             }
         }
 

@@ -45,6 +45,9 @@ public record LivroForm (
                 regexp = "^https?://[^\s/$.?#].[^\s]*$",
                 message = "Informe uma URL HTTP ou HTTPS válida"
         )
-        String urlCapa
+        String urlCapa,
+        UUID sagaId,
+        @Positive(message = "O volume da saga deve ser maior que zero.")
+        Integer volumeSaga
 ) {
 }

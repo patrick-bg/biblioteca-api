@@ -1,12 +1,14 @@
 package io.github.patrickbg.bibliotecaapi.dominio.autor.model;
 
 import io.github.patrickbg.bibliotecaapi.dominio.livro.model.LivroEntity;
+import io.github.patrickbg.bibliotecaapi.dominio.saga.model.SagaEntity;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -45,4 +47,7 @@ public class AutorEntity {
 
     @OneToMany(mappedBy = "autor", fetch = FetchType.LAZY)
     private List<LivroEntity> livros;
+
+    @OneToMany(mappedBy = "autor")
+    private List<SagaEntity> sagas = new ArrayList<>();
 }

@@ -5,6 +5,7 @@ import io.github.patrickbg.bibliotecaapi.dominio.livro.dto.LivroDetalhes;
 import io.github.patrickbg.bibliotecaapi.dominio.livro.dto.LivroForm;
 import io.github.patrickbg.bibliotecaapi.dominio.livro.model.LivroEntity;
 import io.github.patrickbg.bibliotecaapi.dominio.livro.model.StatusLivro;
+import io.github.patrickbg.bibliotecaapi.dominio.saga.model.SagaEntity;
 import org.mapstruct.AfterMapping;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
@@ -14,13 +15,18 @@ import org.mapstruct.MappingTarget;
 public interface LivroMapper {
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "autor", source = "autor")
-    LivroEntity toEntity(LivroForm form, AutorEntity autor);
+    @Mapping(target = "saga", source = "saga")
+    LivroEntity toEntity(LivroForm form, AutorEntity autor, SagaEntity saga);
 
     @Mapping(target = "autorNome", source = "autor.nome")
     @Mapping(target = "autorId", source = "autor.id")
+    @Mapping(target = "sagaId", source = "saga.id")
+    @Mapping(target = "sagaNome", source = "saga.nome")
     LivroDetalhes toDetalhes(LivroEntity entity);
 
+    @Mapping(target = "id", ignore = true)
     @Mapping(target = "autor", ignore = true)
+    @Mapping(target = "saga", ignore = true)
     void update(@MappingTarget LivroEntity entity, LivroForm dadosAtualizados);
 
     @AfterMapping

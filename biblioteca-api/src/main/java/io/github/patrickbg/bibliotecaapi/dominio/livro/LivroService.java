@@ -13,6 +13,10 @@ import io.github.patrickbg.bibliotecaapi.dominio.livro.model.GeneroLivro;
 import io.github.patrickbg.bibliotecaapi.dominio.livro.model.IdiomaLivro;
 import io.github.patrickbg.bibliotecaapi.dominio.livro.model.LivroEntity;
 import io.github.patrickbg.bibliotecaapi.dominio.livro.model.StatusLivro;
+import io.github.patrickbg.bibliotecaapi.dominio.saga.SagaRepository;
+import io.github.patrickbg.bibliotecaapi.dominio.saga.SagaService;
+import io.github.patrickbg.bibliotecaapi.dominio.saga.model.SagaEntity;
+import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -41,7 +45,16 @@ public class LivroService {
     @Autowired
     private LivroValidator livroValidator;
 
+    @Autowired
+    private SagaRepository sagaRepository;
+
     public LivroDetalhes criar (LivroForm livroForm){
+        SagaEntity saga = buscarSagaOpcional(livroForm.sagaId());
+        UUID autorIdEfetivo = (livroForm.autorId() != null)
+                ? livroForm.autorId()
+                : (saga != null && saga.getAutor() != null ? saga.getAutor().getId() : null);
+
+
         AutorEntity autor = null;
         if(livroForm.autorId() != null){
             autor = autorRepository.findById(livroForm.autorId()).orElseThrow(RegistroNaoEncontradoException::new);
@@ -53,7 +66,7 @@ public class LivroService {
             throw new ValidationException(result.getCamposInvalidos());
         }
 
-        LivroEntity entity = livroMapper.toEntity(livroForm,autor);
+        LivroEntity entity = livroMapper.toEntity(livroForm,autor, saga);
         livroMapper.ajustarPaginasLidas(entity);
         livroRepository.save(entity);
 
@@ -72,6 +85,9 @@ public class LivroService {
             autor = autorRepository.findById(livroAtualizado.autorId()).orElseThrow(RegistroNaoEncontradoException::new);
         }
 
+        SagaEntity saga = buscarSagaOpcional(livroAtualizado.sagaId());
+
+
         var entity = livroRepository.findById(id).orElseThrow(RegistroNaoEncontradoException::new);
         var result = livroValidator.validar(livroAtualizado, id);
 
@@ -80,6 +96,13 @@ public class LivroService {
         }
 
         livroMapper.update(entity, livroAtualizado);
+        entity.setAutor(autor);
+        entity.setSaga(saga);
+
+        if(saga == null){
+            entity.setVolumeSaga(null);
+        }
+
         livroMapper.ajustarPaginasLidas(entity);
         livroRepository.save(entity);
     }
@@ -98,6 +121,7 @@ public class LivroService {
             Year ano,
             StatusLivro status,
             UUID autorId,
+            UUID sagaId,
             GeneroLivro genero,
             IdiomaLivro idioma,
             String titulo,
@@ -113,6 +137,10 @@ public class LivroService {
 
         if(autorId != null){
             spec = spec.and(autorEqual(autorId));
+        }
+
+        if(sagaId != null){
+            spec = spec.and(sagaEqual(sagaId));
         }
 
         if(ano != null){
@@ -150,6 +178,14 @@ public class LivroService {
         var result = livroRepository.findAll(spec,pageRequest);
 
         return result.map(livroMapper::toDetalhes);
+    }
+
+    private SagaEntity buscarSagaOpcional(UUID sagaId) {
+        if (sagaId == null) {
+            return null;
+        }
+        return sagaRepository.findById(sagaId)
+                .orElseThrow(RegistroNaoEncontradoException::new);
     }
 
 }

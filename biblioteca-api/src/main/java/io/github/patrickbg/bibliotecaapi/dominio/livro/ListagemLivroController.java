@@ -39,6 +39,7 @@ public class ListagemLivroController {
             @RequestParam(value = "ano", required = false) String ano,
             @RequestParam(value = "status", required = false) String status,
             @RequestParam(value = "autor-id", required = false) UUID autorId,
+            @RequestParam(value = "saga-id", required = false) UUID sagaId,
             @RequestParam(value = "genero", required = false) String genero,
             @RequestParam(value = "idioma", required = false) String idioma,
             @RequestParam(value = "titulo", required = false) String titulo,
@@ -57,7 +58,20 @@ public class ListagemLivroController {
         var lidoEmConvertido = parseMes(lidoEm);
 
 
-        return livroService.listar(pageRequest,anoConvertido, statusLivro, autorId, generoConvertido, idiomaConvertido, titulo, generoAutorConvertido, paisOrigemConvertido, editora, lidoEmConvertido);
+        return livroService.listar(
+                pageRequest,
+                anoConvertido,
+                statusLivro,
+                autorId,
+                sagaId,
+                generoConvertido,
+                idiomaConvertido,
+                titulo,
+                generoAutorConvertido,
+                paisOrigemConvertido,
+                editora,
+                lidoEmConvertido
+        );
     }
 
     @GetMapping("autores-listagem")
@@ -161,7 +175,5 @@ public class ListagemLivroController {
             throw new ResponseStatusException(HttpStatus.UNPROCESSABLE_CONTENT, "Parâmetro 'lidoEm' inválido, use o formato yyyy-MM.");
         }
     }
-
-
 
 }
