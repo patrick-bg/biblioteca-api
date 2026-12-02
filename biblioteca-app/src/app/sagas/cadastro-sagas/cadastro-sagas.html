@@ -3,5 +3,76 @@
 <main class="content">
     <div class="card">
         <h2>{{ idSagaEdicao ? 'Edição de Saga' : 'Nova Saga' }}</h2>
+
+        <form [formGroup]="form" (ngSubmit)="handleSubmit()" class="form">
+            <div class="form-group">
+                <label for="nome">Nome da saga: *</label>
+                <input formControlName="nome" type="text" id="nome" name="nome"
+                    placeholder="Ex: Crônicas....">
+                @if (form.controls.nome.hasError('required') && form.controls.nome.touched) {
+                    <span class="form-hint form-hint-error">
+                        O nome da saga é obrigatória.
+                    </span>
+                }
+
+                @if (form.controls.nome.hasError('apiError') && form.controls.nome.touched) {
+                    <span class="form-hint form-hint-error">
+                        {{form.get('nome')?.errors?.['apiError']}}
+                    </span>
+                }
+            </div>
+
+            <div class="form-group">
+                <label for="livrosPrevistos">Livros previstos na saga *</label>
+                <input 
+                    formControlName="livrosPrevistos" 
+                    type="number" 
+                    id="livrosPrevistos" 
+                    name="livrosPrevistos"
+                    min="1"> 
+
+                @if (form.controls.livrosPrevistos.hasError('required') && form.controls.livrosPrevistos.touched) {
+                    <span class="form-hint form-hint-error">
+                        Informe a quantidade de livros previstos na saga.
+                    </span>
+                }
+                
+                @if (form.controls.livrosPrevistos.hasError('apiError') && form.controls.livrosPrevistos.touched) {
+                    <span class="form-hint form-hint-error">
+                        {{form.get('livrosPrevistos')?.errors?.['apiError']}}
+                    </span>
+                }
+            </div>
+
+            <div class="form-group">
+                <label for="autorId">Autor(a): </label>
+                <select formControlName="autorId" id="autorId">
+                    <option value="">Selecione...</option>
+                    @for (autor of autoresDisponiveis; track autor.id){
+                        <option [value]="autor.id">{{ autor.nome }}</option>
+                    }
+                </select>
+
+                @if(form.controls.autorId.hasError('required') && form.controls.autorId.touched){
+                <span class="form-hint form-hint-error">Selecione o autor(a) do livro.</span>
+                }
+
+                @if(form.controls.autorId.hasError('apiError') && form.controls.autorId.touched){
+                <span class="form-hint form-hint-error">
+                    {{form.get('autorId')?.errors?.['apiError'] }}
+                </span>
+                }
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">
+                    {{ idSagaEdicao ? 'Atualizar' : 'Salvar'}}
+                </button>
+                <button type="button" class="btn-secondary" [routerLink]="['/paginas/listagem-sagas']">
+                    Cancelar
+                </button>
+            </div>
+
+        </form>
     </div>
 </main>

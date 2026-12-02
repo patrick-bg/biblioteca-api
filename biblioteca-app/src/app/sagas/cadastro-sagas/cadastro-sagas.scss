@@ -1,0 +1,219 @@
+.campo-busca {
+  position: relative;
+  max-width: 500px;
+}
+
+.lista-resultados {
+  position: absolute;
+  width: 100%;
+  max-height: 300px;
+  overflow-y: auto;
+  background-color: var(--bg-superficie);
+  color: var(--texto-principal);
+  border: 1px solid var(--borda-sutil);
+  border-radius: 6px;
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 0 0;
+  z-index: 1000;
+  box-shadow: 0 8px 16px var(--sombra);
+}
+
+.item-resultado {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--borda-sutil);
+  transition: background-color 0.2s;
+}
+
+.item-resultado:last-child {
+  border-bottom: none;
+}
+
+.item-resultado:hover {
+  background-color: var(--bg-superficie-alt);
+}
+
+.info-livro {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.9rem;
+}
+
+.info-livro small,
+.info-livro span {
+  color: var(--texto-secundario);
+}
+
+.form-livro {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 500px;
+  margin-top: 20px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* Garante que inputs e selects dentro de .campo ou .campo-busca sigam o tema */
+.campo label,
+.campo-busca label {
+  font-weight: 500;
+  color: var(--texto-principal);
+}
+
+.campo input,
+.campo select,
+.campo textarea,
+.campo-busca input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid var(--borda-sutil);
+  background-color: var(--bg-principal);
+  color: var(--texto-principal);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus,
+.campo-busca input:focus {
+  border-color: var(--roxo-primario);
+}
+
+/* Alinha o input e o botão lado a lado dentro do .form-group */
+.input-with-button {
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+}
+
+.input-with-button input {
+    flex: 1;
+}
+
+.btn-search-external {
+    padding: 0 16px;
+    background-color: var(--turquesa, var(--roxo-primario));
+    color: var(--branco);
+    border: 1px solid var(--turquesa, var(--roxo-primario));
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-search-external:hover:not(:disabled) {
+    background-color: var(--turquesa-escuro, var(--roxo-escuro));
+    border-color: var(--turquesa-escuro, var(--roxo-escuro));
+    transform: translateY(-1px);
+}
+
+.btn-search-external:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Caixa de resultados da busca por título */
+.resultados-externos-box {
+    background-color: var(--bg-superficie);
+    color: var(--texto-principal);
+    border: 1px solid var(--borda-sutil);
+    border-radius: 8px;
+    margin-top: 8px;
+    box-shadow: 0 6px 18px var(--sombra);
+    overflow: hidden;
+}
+
+.resultados-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    background-color: var(--bg-superficie-alt);
+    border-bottom: 1px solid var(--borda-sutil);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--texto-secundario);
+}
+
+.btn-close-results {
+    background: none;
+    border: none;
+    color: var(--texto-secundario);
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.btn-close-results:hover {
+    color: #ef4444;
+}
+
+.resultados-lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+.resultado-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--borda-sutil);
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.resultado-item:last-child {
+    border-bottom: none;
+}
+
+.resultado-item:hover {
+    background-color: var(--bg-superficie-alt);
+}
+
+.resultado-item img {
+    width: 38px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 4px;
+    background-color: var(--bg-superficie-alt);
+    border: 1px solid var(--borda-sutil);
+    flex-shrink: 0;
+}
+
+.resultado-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.resultado-info strong {
+    font-size: 13px;
+    color: var(--texto-principal);
+}
+
+.resultado-info small {
+    font-size: 12px;
+    color: var(--texto-secundario);
+}

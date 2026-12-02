@@ -8,6 +8,9 @@ import io.github.patrickbg.bibliotecaapi.dominio.saga.dto.SagaDetalhes;
 import io.github.patrickbg.bibliotecaapi.dominio.saga.dto.SagaForm;
 import io.github.patrickbg.bibliotecaapi.dominio.saga.mapper.SagaMapper;
 import io.github.patrickbg.bibliotecaapi.dominio.saga.model.SagaEntity;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.transaction.annotation.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,6 +18,8 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.UUID;
+
+import static io.github.patrickbg.bibliotecaapi.dominio.saga.SagaSpecs.*;
 
 @Service
 @RequiredArgsConstructor
@@ -115,4 +120,28 @@ public class SagaService {
     }
 
 
+    public Page<SagaDetalhes> listar(
+            PageRequest pageRequest,
+            String nome,
+            Integer livrosPrevistos,
+            UUID autorId
+    ) {
+        Specification<SagaEntity> spec = Specification.unrestricted();
+
+        if(autorId != null){
+            spec = spec.and(autorEqual(autorId));
+        }
+
+        if(nome != null){
+            spec = spec.and(nomeLike(nome));
+        }
+
+        if(livrosPrevistos != null){
+            spec = spec.and(livrosPrevistosEqual(livrosPrevistos));
+        }
+
+        var result = sagaRepository.findAll(spec, pageRequest);
+
+        return result.map(sagaMapper::toDetalhes);
+    }
 }

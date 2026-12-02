@@ -7,6 +7,8 @@ import { ListagemLivros } from './livros/listagem-livros/listagem-livros';
 import { DashboardPage } from './dashboard/dashboard-page/dashboard-page';
 import { Login } from './auth/login/login';
 import { authGuard } from './auth/auth-guard';
+import { ListagemSagas } from './sagas/listagem-sagas/listagem-sagas';
+import { CadastroSagas } from './sagas/cadastro-sagas/cadastro-sagas';
 
 export const routes: Routes = [
     {
@@ -47,6 +49,14 @@ export const routes: Routes = [
             {
                 path: 'listagem-livros',
                 component: ListagemLivros
+            },
+            {
+                path: 'cadastro-sagas',
+                component: CadastroSagas
+            },
+            {
+                path: 'listagem-sagas',
+                component: ListagemSagas
             }
         ]
     }

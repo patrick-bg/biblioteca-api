@@ -24,8 +24,10 @@ export class LivroResumoSaga{
 }
 
 export class FiltroSaga{
-    titulo?: string;
+    nome?: string;
     autorId?: string;
     page?: number;
     size?: number;
+    autorNome?: string;
+    livrosPrevistos?: number;
 }
