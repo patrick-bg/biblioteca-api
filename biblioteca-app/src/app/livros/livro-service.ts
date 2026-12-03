@@ -4,6 +4,7 @@ import { DadosLivroForm, DetalhesLivros, FiltroLivro, LivroBuscaExterna } from '
 import { Observable, Observer } from 'rxjs';
 import { DetalhesAutor } from '../autores/dados-autor';
 import { PageResult } from '../common/pagination/page-result';
+import { SagaListagemResumo } from '../sagas/dados-sagas';
 
 @Injectable({
   providedIn: 'root',
@@ -11,6 +12,7 @@ import { PageResult } from '../common/pagination/page-result';
 export class LivroService {
   http = inject(HttpClient);
   baseUrl = 'http://localhost:8080/livros'
+  sagaUrl = 'http://localhost:8080/sagas'
 
   criar(dados: DadosLivroForm) : Observable<DetalhesLivros>{
     return this.http.post<DetalhesLivros>(this.baseUrl,dados);
@@ -31,6 +33,14 @@ export class LivroService {
   obterPorId(id: string) : Observable<DetalhesLivros>{
     console.log('Obter por ID com sucesso!');
     return this.http.get<DetalhesLivros>(`${this.baseUrl}/${id}`);
+  }
+
+  listarSagas() : Observable<PageResult<SagaListagemResumo>>{
+    const params = new HttpParams()
+      .set('page', 0)
+      .set('size', 100);
+
+    return this.http.get<PageResult<SagaListagemResumo>>(this.sagaUrl, {params});
   }
 
   listrar(filtros: FiltroLivro): Observable<PageResult<DetalhesLivros>>{

@@ -3,7 +3,11 @@ package io.github.patrickbg.bibliotecaapi.dominio.saga;
 import io.github.patrickbg.bibliotecaapi.dominio.dashboard.dto.SagaDashboardResumo;
 import io.github.patrickbg.bibliotecaapi.dominio.livro.model.LivroEntity;
 import io.github.patrickbg.bibliotecaapi.dominio.livro.model.StatusLivro;
+import io.github.patrickbg.bibliotecaapi.dominio.saga.dto.SagaListagemResumo;
 import io.github.patrickbg.bibliotecaapi.dominio.saga.model.SagaEntity;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Query;
@@ -68,4 +72,19 @@ public interface SagaRepository extends JpaRepository<SagaEntity, UUID>,
         return buscarResumoSagas(StatusLivro.LIDO);
 
     }
+
+    // Query para listagem de sagas
+    @EntityGraph(attributePaths = {"autor", "livros"})
+    @Query("""
+        SELECT s FROM SagaEntity s
+        LEFT JOIN s.autor a
+        WHERE (:nome IS NULL OR LOWER(s.nome) LIKE LOWER(CONCAT('%', :nome, '%')))
+          AND (:autorId IS NULL OR a.id = :autorId)
+    """)
+    Page<SagaEntity> buscarPaginado(
+            @Param("nome") String nome,
+            @Param("autorId") UUID autorId,
+            Pageable pageable
+    );
+
 }

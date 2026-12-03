@@ -9,10 +9,16 @@ export class DadosSagaForm{
 export class DetalhesSagas{
     id!: string;
     nome!: string;
-    livrosPrevistos!: number;
+    livrosPrevistos!: number | null;
     autorNome?: string;
     autorId?: string;
     livros?: LivroResumoSaga[];
+    urlCapa?: string | null;
+    statusLeitura?: 'NÃO INICIADA' | 'LENDO' | 'FINALIZADA';
+    notaMedia?: number | null;
+    livrosLidos?: number;
+    livrosCadastrados?: number;
+    totalPaginas?: number;
 }
 
 export class LivroResumoSaga{
@@ -30,4 +36,18 @@ export class FiltroSaga{
     size?: number;
     autorNome?: string;
     livrosPrevistos?: number;
+}
+
+export class SagaListagemResumo{
+    id?: string;
+    nome?: string;
+    urlCapa?: string | null;
+    livrosPrevistos?: number | null;
+    livrosCadastrados?: number;
+    livrosLidos?: number;
+    totalPaginas?: number;
+    statusLeitura?: 'NÃO INICIADA' | 'LENDO' | 'FINALIZADA';
+    notaMedia?: number | null;
+    autorNome?: string | null;
+    autorId?: string | null;
 }

@@ -102,10 +102,10 @@ export class ListagemSagas implements OnInit{
     this.aplicarFiltros();
   }
 
-  prepararEdicao(idSaga : string){
+  prepararEdicao(idSagaEdicao : string){
     this.router.navigate(['/paginas/cadastro-sagas'],{
       queryParams: {
-        idSaga: idSaga
+        idSaga: idSagaEdicao
       }
     });
   }

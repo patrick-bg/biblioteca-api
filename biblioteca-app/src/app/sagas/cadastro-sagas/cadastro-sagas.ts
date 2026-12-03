@@ -51,7 +51,7 @@ export class CadastroSagas implements OnInit {
       next: (saga) => {
         this.form.patchValue({
           nome: saga.nome,
-          livrosPrevistos: saga.livrosPrevistos,
+          livrosPrevistos: saga.livrosPrevistos ?? 1,
           autorId: saga.autorId
         });
       },

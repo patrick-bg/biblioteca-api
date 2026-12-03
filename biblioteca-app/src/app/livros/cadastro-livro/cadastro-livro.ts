@@ -12,6 +12,7 @@ import { NgxMaskDirective } from 'ngx-mask';
 import { ValidationErrorResponse } from '../../common/validation/validation-error-model';
 import { RouterLink } from '@angular/router';
 import { BuscaLivro } from '../busca-livro/busca-livro-service';
+import { SagaListagemResumo } from '../../sagas/dados-sagas';
 
 interface CadastroLivroForm{
   titulo: FormControl<string>;
@@ -29,6 +30,8 @@ interface CadastroLivroForm{
   nota: FormControl<number | null>;
   lidoEm: FormControl<string>;
   urlCapa: FormControl<string | null>;
+  sagaId: FormControl<string | null>;
+  volumeSaga: FormControl<number | null>;
 }
 
 @Component({
@@ -45,6 +48,7 @@ export class CadastroLivro implements OnInit {
   service = inject(LivroService);
   idLivroEdicao?: string | null;
   autoresDisponiveis: DetalhesAutor[] = [];
+  sagasDisponiveis : SagaListagemResumo[] = [];
   mesAtualMax: string;
   campoPesquisa = new FormControl('');
   resultados: any[] = [];
@@ -76,8 +80,22 @@ export class CadastroLivro implements OnInit {
       nota: new FormControl<number | null>(null, { validators: [Validators.min(0), Validators.max(5), Validators.pattern(/^\d+(\.\d{1})?$/) ]}),
       lidoEm: new FormControl<string>('', {nonNullable: true, validators: [dataLeituraValidator()]}), 
       urlCapa: new FormControl<string>('', {nonNullable: true}),
+      sagaId: new FormControl<string | null> (null),
+      volumeSaga: new FormControl<number | null>(null,[Validators.min(1)]),
     },
-    {validators: [paginasValidator, ordemDatasLivroValidator('dataPublicacao', 'lidoEm')] });
+    {validators: [paginasValidator, ordemDatasLivroValidator('dataPublicacao', 'lidoEm')]
+    });
+
+    this.form.controls.sagaId.valueChanges.subscribe((sagaIdSelecionada) =>{
+      if(!sagaIdSelecionada){
+        this.form.controls.volumeSaga.setValue(null);
+        return;
+      }
+      const saga = this.sagasDisponiveis.find((s) => s.id === sagaIdSelecionada);
+  if (saga?.autorId && !this.form.controls.autorId.value) {
+    this.form.controls.autorId.setValue(saga.autorId);
+  }
+    });
 
     this.inicializarDropDowns();
     this.carregarDadosParaEdicao();
@@ -121,8 +139,10 @@ export class CadastroLivro implements OnInit {
           paginasLidas: livro.paginasLidas,
           nota: livro.nota,
           lidoEm: livro.lidoEm,
-          urlCapa: livro.urlCapa
-        });
+          urlCapa: livro.urlCapa,
+          sagaId: livro.sagaId ?? null,
+          volumeSaga: livro.volumeSaga ?? null
+      });
         this.atualizarValidadoresPorStatus();
       },
       error: () => this.toast.error('Erro ao carregar os dados do livro.')
@@ -131,10 +151,13 @@ export class CadastroLivro implements OnInit {
 
   inicializarDropDowns(){
     forkJoin({
-      autores: this.service.listarAutores()
+      autores: this.service.listarAutores(),
+      sagas: this.service.listarSagas(),
     }).subscribe({
       next: (resultado) => {
         this.autoresDisponiveis = resultado.autores;
+        this.sagasDisponiveis = resultado.sagas.content ?? resultado.sagas;
+        console.log('Sagas carregadas no dropdown:', this.sagasDisponiveis);
       },
       error: () => this.toast.error('Erro ao carregar autores.')
     });
@@ -200,8 +223,15 @@ export class CadastroLivro implements OnInit {
       return;
     }
 
-    const dados = this.form.value as DadosLivroForm;
-    dados.preco = this.parsePreco(dados.preco);
+    const raw = this.form.getRawValue(); 
+    const sagaIdNormalizado = raw.sagaId || null;
+
+    const dados = {
+      ...raw,
+      preco : this.parsePreco(raw.preco),
+      sagaId: sagaIdNormalizado,
+      volumeSaga: sagaIdNormalizado ? raw.volumeSaga : null
+    } as DadosLivroForm;   
 
     const requisicao : Observable<DetalhesLivros | void> = this.idLivroEdicao ?
     this.service.atualizar(this.idLivroEdicao, dados) :

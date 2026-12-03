@@ -302,6 +302,34 @@
                 }
             </div>
 
+            <div class="form-group">
+                <label for="sagaId">Saga (Opcional): </label>
+                <select name="sagaId" id="sagaId" formControlName="sagaId">
+                    <option [ngValue]="null">Nenhuma (livro avulso)</option>
+                    @for (saga of sagasDisponiveis; track saga.id) {
+                        <option [ngValue]="saga.id">{{ saga.nome }}</option>
+                    }
+                </select>
+            </div>
+
+            @if (form.controls.sagaId.value) {
+                <div class="form-group">
+                    <label for="volumeSaga">Volume do livro na saga:</label>
+                    <input 
+                        type="number"
+                        id="volumeSaga"
+                        formControlName="volumeSaga"
+                        min="1"
+                        placeholder="Ex: 1, 2, 3...">
+
+                    @if (form.controls.volumeSaga.hasError('apiError')) {
+                        <span class="form-hint form-hint-error">
+                            {{ form.get('volumeSaga')?.errors?.['apiError']}}
+                        </span>
+                    }
+                </div>
+            }
+
             @if (isLeituraIniciada()) {
             <div class="form-group">
                 <label for="paginasLidas">Paginas lidas até o momento: *</label>

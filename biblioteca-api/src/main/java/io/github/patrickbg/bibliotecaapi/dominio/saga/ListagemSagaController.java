@@ -3,9 +3,11 @@ package io.github.patrickbg.bibliotecaapi.dominio.saga;
 import io.github.patrickbg.bibliotecaapi.dominio.autor.AutorService;
 import io.github.patrickbg.bibliotecaapi.dominio.autor.dto.AutorDetalhes;
 import io.github.patrickbg.bibliotecaapi.dominio.saga.dto.SagaDetalhes;
+import io.github.patrickbg.bibliotecaapi.dominio.saga.dto.SagaListagemResumo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -23,21 +25,15 @@ public class ListagemSagaController {
     private AutorService autorService;
 
     @GetMapping
-    public Page<SagaDetalhes> listar(
+    public Page<SagaListagemResumo> listar(
             @RequestParam(value = "page", required = false, defaultValue = "0") int page,
             @RequestParam(value = "size", required = false, defaultValue = "10")int size,
             @RequestParam(value = "nome", required = false) String nome,
-            @RequestParam(value = "livros-previstos", required = false) Integer livrosPrevistos,
             @RequestParam(value = "autor-id", required = false) UUID autorId
     ){
-        var pageRequest = PageRequest.of(page, size);
+        var pageRequest = PageRequest.of(page, size, Sort.by("nome").ascending());
 
-        return sagaService.listar(
-                pageRequest,
-                nome,
-                livrosPrevistos,
-                autorId
-        );
+        return sagaService.listarPaginado(nome, autorId, pageRequest);
     }
 
     @GetMapping("autores-listagem")

@@ -82,13 +82,21 @@ public class LivroService {
     public void atualizar(UUID id, @Valid LivroForm livroAtualizado){
         AutorEntity autor = null;
         if(livroAtualizado.autorId() != null){
-            autor = autorRepository.findById(livroAtualizado.autorId()).orElseThrow(RegistroNaoEncontradoException::new);
+            autor = autorRepository.findById(livroAtualizado.autorId())
+                    .orElseThrow(() -> new RegistroNaoEncontradoException("Autor não encontrado"));
         }
 
-        SagaEntity saga = buscarSagaOpcional(livroAtualizado.sagaId());
+        SagaEntity saga = null;
+        if(livroAtualizado.sagaId() != null){
+            saga = sagaRepository.findById(livroAtualizado.sagaId())
+                    .orElseThrow(() -> new RegistroNaoEncontradoException("Saga não encontrada"));
+        }
+
+        //saga = buscarSagaOpcional(livroAtualizado.sagaId());
 
 
-        var entity = livroRepository.findById(id).orElseThrow(RegistroNaoEncontradoException::new);
+        var entity = livroRepository.findById(id)
+                .orElseThrow(() -> new RegistroNaoEncontradoException("Livro não encontrado"));
         var result = livroValidator.validar(livroAtualizado, id);
 
         if(result.isInvalido()){
