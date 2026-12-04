@@ -3,6 +3,7 @@ export class ResumoLeituras{
     backlog!: number;
     lendo!: number;
     lidos!: number;
+    lidosTotais!: number;
     paginasLidasNoAno!: number;
     paginasLidasTotais!: number;
     mediaNotaNoAno!: number;
@@ -66,4 +67,36 @@ export class Dashboard{
     estantePorPaisAutor!: ContagemResumo<string>[];
     anosComLivrosPublicados!: AnoResumo[];
     anosComLivrosMaisLidos!: AnoResumo[];
+}
+
+export interface SagaProgresso {
+  id: string;
+  nome: string;
+  autorNome: string;
+  urlCapa: string | null;
+  livrosCadastrados: number;
+  livrosLidos: number;
+  livrosPrevistos: number | null;
+  totalPaginas: number;
+  paginasLidas: number;
+  percentualConcluido: number;
+  notaMedia: number | null;
+}
+
+export interface AutorSagaResumo {
+  autorId: string;
+  autorNome: string;
+  quantidadeSagas: number;
+  livrosEmSagasLidos: number;
+  totalPaginasEmSagas: number;
+}
+
+export interface DashboardSagasResponse {
+  totalSagas: number;
+  sagasFinalizadas: number;
+  sagasEmAndamento: number;
+  sagaMaisPaginas: SagaProgresso | null;
+  sagaMelhorAvaliada: SagaProgresso | null;
+  progressoSagas: SagaProgresso[];
+  rankingAutoresSagas: AutorSagaResumo[];
 }

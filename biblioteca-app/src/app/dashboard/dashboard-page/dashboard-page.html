@@ -27,7 +27,7 @@
         <strong [class.lendo]="dashboard.resumo.lendo > 0">
           {{ dashboard.resumo.lendo }} livro(s) em leitura
         </strong>
-        <small>Lidos: {{ (dashboard.resumo.totalLivrosEstante  - dashboard.resumo.lidos - dashboard.resumo.lendo)}} livros lidos no total</small>
+        <small>Total histórico: {{ dashboard.resumo.lidosTotais }} livros lidos no total</small>
       </div>
 
       <div class="metric-card metric-card-reading">
@@ -510,6 +510,129 @@
           }
       </div>
     </section>
+
+      @if (resumoSagas$ | async; as dadosSagas) {
+    <!-- 1. Grid de Cards de Métricas de Sagas -->
+    <section class="dashboard-grid" style="margin-top: 22px;">
+      <div class="metric-card metric-card-goal">
+        <span class="metric-label">Total de Sagas</span>
+        <strong>{{ dadosSagas.totalSagas }} saga(s)</strong>
+        <small>{{ dadosSagas.sagasFinalizadas }} finalizadas • {{ dadosSagas.sagasEmAndamento }} em andamento</small>
+      </div>
+
+      <!-- Card: Maior Saga (com capa à direita) -->
+      <div class="metric-card metric-card-goal metric-card-with-cover">
+        <div class="metric-card-info">
+          <span class="metric-label">Maior Saga (Páginas)</span>
+          @if (dadosSagas.sagaMaisPaginas; as maior) {
+            <strong>{{ maior.nome }}</strong>
+            <small>{{ maior.totalPaginas | number }} páginas ({{ maior.autorNome }})</small>
+          } @else {
+            <strong>-</strong>
+            <small>Nenhuma saga com páginas cadastradas</small>
+          }
+        </div>
+
+        @if (dadosSagas.sagaMaisPaginas?.urlCapa; as capaMaior) {
+          <img [src]="capaMaior" [alt]="dadosSagas.sagaMaisPaginas?.nome" class="metric-card-cover" />
+        }
+      </div>
+
+      <!-- Card: Saga Melhor Avaliada (com capa à direita) -->
+      <div class="metric-card metric-card-goal metric-card-with-cover">
+        <div class="metric-card-info">
+          <span class="metric-label">Saga Melhor Avaliada</span>
+          @if (dadosSagas.sagaMelhorAvaliada; as topNota) {
+            <strong>{{ topNota.nome }}</strong>
+            <small>Nota média: ★ {{ topNota.notaMedia | number:'1.1-1' }} / 5.0</small>
+          } @else {
+            <strong>-</strong>
+            <small>Nenhuma saga avaliada ainda</small>
+          }
+        </div>
+
+        @if (dadosSagas.sagaMelhorAvaliada?.urlCapa; as capaMelhor) {
+          <img [src]="capaMelhor" [alt]="dadosSagas.sagaMelhorAvaliada?.nome" class="metric-card-cover" />
+        }
+      </div>
+    </section>
+
+    <!-- 2. Painéis: Top 10 Progresso por Saga e Top 15 Autores por Sagas -->
+    <section class="charts-grid" style="margin-bottom: 22px;">
+      
+      <!-- Painel Esquerdo: Top 10 Progresso de Leitura (%) por Saga -->
+      <div class="chart-panel metric-card-goal">
+        <div class="chart-header">
+          <div>
+            <h2>Progresso por Saga (Top 10)</h2>
+            <span>Exibindo até 10 de {{ dadosSagas.progressoSagas.length }} saga(s)</span>
+          </div>
+        </div>
+
+        @if (dadosSagas.progressoSagas.length === 0) {
+          <div class="empty-state">
+            <p>Nenhuma saga cadastrada ainda.</p>
+          </div>
+        } @else {
+          <div class="comparison-chart">
+            @for (saga of (dadosSagas.progressoSagas | slice:0:10); track saga.id) {
+              <div class="comparison-row">
+                <div class="comparison-label">
+                  <span>{{ saga.nome }} ({{ saga.autorNome }})</span>
+                  <strong>
+                    {{ saga.livrosLidos }}/{{ saga.livrosPrevistos ?? saga.livrosCadastrados }} livros ({{ saga.percentualConcluido }}%)
+                  </strong>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill category" [style.width.%]="saga.percentualConcluido"></div>
+                </div>
+                <small style="color: var(--texto-secundario); font-size: 12px;">
+                  {{ saga.paginasLidas | number }} de {{ saga.totalPaginas | number }} páginas lidas
+                  @if (saga.notaMedia) {
+                    • ★ {{ saga.notaMedia | number:'1.1-1' }}
+                  }
+                </small>
+              </div>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Painel Direito: Top 15 Relação Autor x Sagas -->
+      <div class="chart-panel metric-card-goal">
+        <div class="chart-header">
+          <div>
+            <h2>Autores por Sagas (Top 15)</h2>
+            <span>Páginas e volumes lidos em sagas</span>
+          </div>
+        </div>
+
+        @if (dadosSagas.rankingAutoresSagas.length === 0) {
+          <div class="empty-state">
+            <p>Nenhum autor vinculado a sagas.</p>
+          </div>
+        } @else {
+          <div class="category-chart">
+            @for (autor of (dadosSagas.rankingAutoresSagas | slice:0:15); track autor.autorId) {
+              <div class="category-row">
+                <div class="category-label">
+                  <span>{{ autor.autorNome }} ({{ autor.quantidadeSagas }} saga(s))</span>
+                  <strong>{{ autor.totalPaginasEmSagas | number }} págs. ({{ autor.livrosEmSagasLidos }} lidos)</strong>
+                </div>
+                <div class="bar-track">
+                  <div 
+                    class="bar-fill category" 
+                    [style.width.%]="(autor.totalPaginasEmSagas / (dadosSagas.rankingAutoresSagas[0].totalPaginasEmSagas || 1)) * 100">
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </div>
+
+    </section>
+  }
   } @else if (!erro) {
     <p class="loading-state">Carregando dados do dashboard...</p>
   }

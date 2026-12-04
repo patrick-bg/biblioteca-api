@@ -8,6 +8,7 @@ public record ResumoLeituras(
         Integer backlog,
         Integer lendo,
         Integer lidos,
+        Integer lidosTotais,
         long paginasLidasNoAno,
         long paginasLidasTotais,
         double mediaNotaNoAno,

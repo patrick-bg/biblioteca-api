@@ -1,7 +1,7 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { DashboardService } from '../dashboard-service';
 import { BehaviorSubject, catchError, Observable, of, switchMap } from 'rxjs';
-import { Dashboard } from '../dados-dashboard';
+import { Dashboard, DashboardSagasResponse } from '../dados-dashboard';
 import { Header } from '../../common/components/header/header';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -23,6 +23,7 @@ export class DashboardPage implements OnInit{
   erro: string | null = null;
 
   dashboard$!: Observable<Dashboard | null >;
+  resumoSagas$!: Observable<DashboardSagasResponse | null>;
   private anoSubject = new BehaviorSubject<number>(this.anoSelecionado);
 
   constructor() {
@@ -44,6 +45,13 @@ export class DashboardPage implements OnInit{
             return of(null);
           })
         );
+      })
+    );
+
+    this.resumoSagas$ = this.service.obterResumoSagas().pipe(
+      catchError((err) => {
+        console.error('Erro ao carregar resumo de sagas:', err);
+        return of(null);
       })
     );
   }
@@ -72,14 +80,13 @@ export class DashboardPage implements OnInit{
     });
   }
 
-  calcularPercentualBarra(quantidade: number, lista: { livrosLidos?: number; quantidade?: number }[]): number {
-    if (!lista || lista.length === 0) return 0;
+  calcularPercentualBarra(quantidade: number, lista: { livrosLidos?: number; quantidade?: number; totalPaginasEmSagas?: number }[]): number {
+  if (!lista || lista.length === 0) return 0;
 
-    // Pega o maior valor (que é o primeiro item da lista ordenada)
-    const maximo = lista[0].livrosLidos ?? lista[0].quantidade ?? 1;
-    if (maximo === 0) return 0;
+  const maximo = lista[0].livrosLidos ?? lista[0].quantidade ?? lista[0].totalPaginasEmSagas ?? 1;
+  if (maximo === 0) return 0;
 
-    return Math.round((quantidade / maximo) * 100);
-  }
+  return Math.round((quantidade / maximo) * 100);
+}
   
 }

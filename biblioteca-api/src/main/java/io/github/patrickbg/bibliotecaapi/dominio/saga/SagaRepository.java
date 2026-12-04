@@ -87,4 +87,7 @@ public interface SagaRepository extends JpaRepository<SagaEntity, UUID>,
             Pageable pageable
     );
 
+    @EntityGraph(attributePaths = {"autor", "livros"})
+    @Query("SELECT s FROM SagaEntity s")
+    List<SagaEntity> findAllComAutorELivros();
 }

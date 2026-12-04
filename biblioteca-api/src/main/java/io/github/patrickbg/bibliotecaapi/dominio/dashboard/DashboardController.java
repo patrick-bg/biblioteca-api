@@ -1,6 +1,7 @@
 package io.github.patrickbg.bibliotecaapi.dominio.dashboard;
 
 import io.github.patrickbg.bibliotecaapi.dominio.dashboard.dto.Dashboard;
+import io.github.patrickbg.bibliotecaapi.dominio.dashboard.dto.DashboardSagasResponse;
 import jakarta.validation.constraints.PastOrPresent;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -27,5 +28,10 @@ public class DashboardController {
             Year ano) {
         Dashboard dashboard = dashboardService.obterDashboardPorAno(ano);
         return ResponseEntity.ok(dashboard);
+    }
+
+    @GetMapping("sagas")
+    public ResponseEntity<DashboardSagasResponse> resumoSagas(){
+        return ResponseEntity.ok(dashboardService.obterResumoSagas());
     }
 }
