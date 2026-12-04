@@ -55,6 +55,9 @@ export class EnumLabelPipe implements PipeTransform {
     ISRAEL: "Israel",
     CHILE: "Chile",
     IRLANDA: "Irlanda",
+    ITALIA: "Italia",
+    SUICA: "Suíça",
+    FRANCA: "França",
 
     // Status
     LIDO: 'Lido',

@@ -16,5 +16,8 @@ public enum PaisOrigemAutor {
     POLONIA,
     ISRAEL,
     CHILE,
-    IRLANDA
+    IRLANDA,
+    ITALIA,
+    SUICA,
+    FRANCA
 }

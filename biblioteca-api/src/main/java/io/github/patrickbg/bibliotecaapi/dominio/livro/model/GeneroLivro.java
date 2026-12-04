@@ -12,5 +12,6 @@ public enum GeneroLivro {
     MANGA,
     DRAMA,
     BIOGRAFIA,
-    ENSAIO_HISTORICO
+    ENSAIO_HISTORICO,
+    ROMANCE
 }
