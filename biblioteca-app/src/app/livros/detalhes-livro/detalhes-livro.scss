@@ -13,7 +13,7 @@
   gap: 12px;
 }
 
-/* Card Principal do Livro */
+/* 1. Card Principal do Livro */
 .livro-detalhes-card {
   background-color: var(--bg-superficie);
   border: 1px solid var(--borda-sutil);
@@ -98,12 +98,17 @@
 }
 
 .saga-tag {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 6px;
   margin-top: 2px;
+  transition: color 0.2s;
 
   i {
+    color: var(--roxo-primario);
+  }
+
+  &:hover {
     color: var(--roxo-primario);
   }
 }
@@ -140,8 +145,8 @@
 }
 
 .bar-fill {
+  display: block;
   height: 100%;
-  min-width: 2px;
   border-radius: inherit;
   background-color: var(--roxo-primario);
   transition: width 0.5s ease;
@@ -173,6 +178,213 @@
   }
 }
 
+/* 2, 3 e 4. Seções Inferiores (Sessão, Resenha e Histórico) */
+.secao-card {
+  background-color: var(--bg-superficie);
+  border: 1px solid var(--borda-sutil);
+  border-left: 5px solid var(--roxo-primario);
+  border-radius: 10px;
+  padding: 24px 28px;
+  box-shadow: 0 6px 18px var(--sombra);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.secao-resenha {
+  border-left-color: var(--amarelo);
+}
+
+.secao-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  h2 {
+    font-size: 18px;
+    color: var(--roxo-primario);
+    margin: 0 0 4px;
+  }
+
+  span {
+    font-size: 13px;
+    color: var(--texto-secundario);
+  }
+}
+
+.secao-resenha .secao-header h2 {
+  color: var(--amarelo);
+}
+
+/* Formulários de Sessão e Resenha */
+.sessao-form,
+.resenha-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--texto-secundario);
+  }
+}
+
+.form-control {
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--borda-sutil);
+  background-color: var(--bg-superficie-alt);
+  color: var(--texto-principal);
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s;
+
+  &:focus {
+    border-color: var(--roxo-primario);
+  }
+}
+
+textarea.form-control {
+  resize: vertical;
+  min-height: 75px;
+}
+
+.paginas-delta {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--roxo-primario);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+/* Texto da Resenha */
+.resenha-texto {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--texto-principal);
+  white-space: pre-line; /* Preserva quebras de parágrafo */
+  background-color: var(--bg-superficie-alt);
+  padding: 18px;
+  border-radius: 8px;
+  margin: 0;
+}
+
+/* Timeline de Histórico de Sessões */
+.timeline-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+  padding-left: 20px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    background-color: var(--borda-sutil);
+  }
+}
+
+.timeline-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+}
+
+.timeline-marcador {
+  position: absolute;
+  left: -19px;
+  top: 14px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--roxo-primario);
+  border: 2px solid var(--bg-superficie);
+  box-shadow: 0 0 0 2px var(--roxo-primario);
+}
+
+.timeline-conteudo {
+  flex: 1;
+  background-color: var(--bg-superficie-alt);
+  border: 1px solid var(--borda-sutil);
+  border-radius: 8px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.timeline-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.timeline-data {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--texto-secundario);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.timeline-badge {
+  font-size: 13px;
+  color: var(--texto-principal);
+  background-color: rgba(139, 92, 246, 0.12);
+  padding: 4px 10px;
+  border-radius: 6px;
+
+  strong {
+    color: var(--roxo-primario);
+    margin-left: 4px;
+  }
+}
+
+.timeline-comentario {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--texto-principal);
+  margin: 0;
+  white-space: pre-line;
+}
+
+.empty-state {
+  min-height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--texto-secundario);
+  font-size: 14px;
+  text-align: center;
+}
+
 /* Responsividade */
 @media (max-width: 768px) {
   .livro-detalhes-card {
@@ -186,5 +398,9 @@
 
   .titulo-header h1 {
     font-size: 22px;
+  }
+
+  .secao-card {
+    padding: 18px 20px;
   }
 }

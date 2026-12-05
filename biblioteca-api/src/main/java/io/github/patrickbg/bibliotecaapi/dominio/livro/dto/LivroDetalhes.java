@@ -8,6 +8,7 @@ import io.github.patrickbg.bibliotecaapi.dominio.livro.model.StatusLivro;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.YearMonth;
+import java.util.List;
 
 public record LivroDetalhes(
         String id,
@@ -29,6 +30,8 @@ public record LivroDetalhes(
         String urlCapa,
         String sagaId,
         String sagaNome,
-        Integer volumeSaga
+        Integer volumeSaga,
+        String resenha,
+        List<SessaoLeituraResumo> sessoes
 ) {
 }

@@ -94,6 +94,16 @@ export class LivroService {
     return this.http.get<PageResult<DetalhesLivros>>(this.baseUrl, {params});
   }
 
+  atualizarProgresso(id: string, dados: {
+    paginasLidas: number;
+    status?: string;
+    nota?: number | null;
+    lidoEm?: string | null;
+    resenha?: string | null;
+  }) : Observable<DetalhesLivros>{
+    return this.http.patch<DetalhesLivros>(`${this.baseUrl}/${id}/progresso`, dados);
+  }
+
   buscarPorIsbnExterno(isbn : string): Observable<LivroBuscaExterna>{
     return this.http.get<LivroBuscaExterna>(`${this.baseUrl}/buscar`, {params:{isbn}});
   }
@@ -102,5 +112,19 @@ export class LivroService {
   return this.http.get<LivroBuscaExterna[]>(`${this.baseUrl}/buscar/titulo`, {
     params: { titulo }
   });
+  
 }
+ registrarSessao(
+    livroId: string,
+    dados: { dataLeitura: string; paginaFinal: number; comentario: string | null }
+  ): Observable<DetalhesLivros> {
+    return this.http.post<DetalhesLivros>(`${this.baseUrl}/${livroId}/sessoes`, dados);
+  }
+
+  salvarResenha(
+    livroId: string,
+    dados: { nota: number | null; lidoEm: string | null; resenha: string | null }
+  ): Observable<DetalhesLivros> {
+    return this.http.patch<DetalhesLivros>(`${this.baseUrl}/${livroId}/resenha`, dados);
+  }
 }

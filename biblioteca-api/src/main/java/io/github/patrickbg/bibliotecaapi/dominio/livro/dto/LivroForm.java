@@ -48,6 +48,7 @@ public record LivroForm (
         String urlCapa,
         UUID sagaId,
         @Positive(message = "O volume da saga deve ser maior que zero.")
-        Integer volumeSaga
+        Integer volumeSaga,
+        String resenha
 ) {
 }

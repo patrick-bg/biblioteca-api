@@ -12,6 +12,8 @@ import org.hibernate.type.SqlTypes;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.YearMonth;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Entity
@@ -89,6 +91,13 @@ public class LivroEntity {
 
     @Column(name = "volume_saga")
     private Integer volumeSaga;
+
+    @Column(name = "resenha", columnDefinition = "TEXT")
+    private String resenha;
+
+    @OneToMany(mappedBy = "livro", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OrderBy("dataLeitura DESC, dataCriacao DESC")
+    private List<SessaoLeituraEntity> sessoes = new ArrayList<>();
 
     @PrePersist
     @PreUpdate

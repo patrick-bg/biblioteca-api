@@ -2,8 +2,7 @@ package io.github.patrickbg.bibliotecaapi.dominio.livro;
 
 import io.github.patrickbg.bibliotecaapi.dominio.autor.AutorService;
 import io.github.patrickbg.bibliotecaapi.dominio.autor.dto.AutorDetalhes;
-import io.github.patrickbg.bibliotecaapi.dominio.livro.dto.LivroDetalhes;
-import io.github.patrickbg.bibliotecaapi.dominio.livro.dto.LivroForm;
+import io.github.patrickbg.bibliotecaapi.dominio.livro.dto.*;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -40,6 +39,28 @@ public class CadastroLivroController {
     public ResponseEntity<Void> atualizar(@PathVariable UUID id, @RequestBody @Valid LivroForm livroAtualizado){
         livroService.atualizar(id, livroAtualizado);
         return ResponseEntity.noContent().build();
+    }
+
+    @PatchMapping("{id}/progresso")
+    public ResponseEntity<LivroDetalhes> atualizarProgresso(
+            @PathVariable UUID id,
+            @RequestBody @Valid AtualizacaoLeituraForm form
+    ){
+        return ResponseEntity.ok(livroService.atualizarProgressoLeitura(id, form));
+    }
+
+    @PostMapping("{id}/sessoes")
+    public ResponseEntity<LivroDetalhes> registrarSessao(
+            @PathVariable UUID id,
+            @RequestBody @Valid NovaSessaoLeituraForm form) {
+        return ResponseEntity.ok(livroService.registrarSessaoLeitura(id, form));
+    }
+
+    @PatchMapping("{id}/resenha")
+    public ResponseEntity<LivroDetalhes> salvarResenha(
+            @PathVariable UUID id,
+            @RequestBody @Valid ResenhaLivroForm form) {
+        return ResponseEntity.ok(livroService.salvarResenha(id, form));
     }
 
 

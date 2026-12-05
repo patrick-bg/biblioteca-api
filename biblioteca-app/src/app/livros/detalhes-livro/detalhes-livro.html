@@ -111,6 +111,158 @@
           </div>
         </div>
       </div>
+
+       <!-- 2. Registrar Nova Sessão de Leitura (visível enquanto não atingiu o total de páginas) -->
+      @if ((livro.paginasLidas ?? 0) < (livro.paginasTotais ?? 0)) {
+        <section class="secao-card">
+          <div class="secao-header">
+            <div>
+              <h2>Registrar Sessão de Leitura</h2>
+              <span>Página atual: <strong>{{ livro.paginasLidas ?? 0 }}</strong> de {{ livro.paginasTotais }}</span>
+            </div>
+          </div>
+
+          <form [formGroup]="formSessao" (ngSubmit)="registrarSessao(livro)" class="sessao-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="dataLeitura">Data da Leitura *</label>
+                <input id="dataLeitura" type="date" formControlName="dataLeitura" class="form-control" />
+              </div>
+
+              <div class="form-group">
+                <label for="paginaFinal">Parei na página *</label>
+                <input
+                  id="paginaFinal"
+                  type="number"
+                  formControlName="paginaFinal"
+                  [min]="(livro.paginasLidas ?? 0) + 1"
+                  [max]="livro.paginasTotais ?? 9999"
+                  [placeholder]="'Ex: ' + ((livro.paginasLidas ?? 0) + 20)"
+                  class="form-control"
+                />
+                @if (formSessao.value.paginaFinal && formSessao.value.paginaFinal > (livro.paginasLidas ?? 0)) {
+                  <small class="paginas-delta">
+                    +{{ formSessao.value.paginaFinal - (livro.paginasLidas ?? 0) }} página(s) nesta sessão
+                  </small>
+                }
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="comentario">Anotação / Comentário da sessão (opcional)</label>
+              <textarea
+                id="comentario"
+                rows="2"
+                formControlName="comentario"
+                placeholder="O que achou deste trecho ou capítulo?"
+                class="form-control">
+              </textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary" [disabled]="formSessao.invalid">
+                <i class="fa-solid fa-bookmark"></i> Registrar Avanço
+              </button>
+            </div>
+          </form>
+        </section>
+      }
+
+      <!-- 3. Resenha & Avaliação Final (visível quando o livro está LIDO ou já possui resenha) -->
+      @if (livro.status === 'LIDO' || livro.resenha) {
+        <section class="secao-card secao-resenha">
+          <div class="secao-header">
+            <div>
+              <h2>Resenha & Avaliação</h2>
+              <span>Suas impressões finais sobre a obra</span>
+            </div>
+
+            @if (!editandoResenha) {
+              <button type="button" class="btn-secondary" (click)="editandoResenha = true">
+                <i class="fa-solid fa-pen"></i> {{ livro.resenha ? 'Editar Resenha' : 'Escrever Resenha' }}
+              </button>
+            }
+          </div>
+
+          @if (editandoResenha) {
+            <form [formGroup]="formResenha" (ngSubmit)="salvarResenha(livro)" class="resenha-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="nota">Nota (0 a 5)</label>
+                  <input id="nota" type="number" step="0.5" min="0" max="5" formControlName="nota" class="form-control" />
+                </div>
+
+                <div class="form-group">
+                  <label for="lidoEm">Mês/Ano de Conclusão</label>
+                  <input id="lidoEm" type="month" formControlName="lidoEm" class="form-control" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="resenha">Sua Resenha</label>
+                <textarea
+                  id="resenha"
+                  rows="5"
+                  formControlName="resenha"
+                  placeholder="Escreva sua opinião, pontos fortes, personagens marcantes..."
+                  class="form-control">
+                </textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="button" class="btn-secondary" (click)="editandoResenha = false">Cancelar</button>
+                <button type="submit" class="btn-primary">Salvar Resenha</button>
+              </div>
+            </form>
+          } @else {
+            @if (livro.resenha) {
+              <p class="resenha-texto">{{ livro.resenha }}</p>
+            } @else {
+              <div class="empty-state">
+                <p>Você ainda não escreveu uma resenha para este livro.</p>
+              </div>
+            }
+          }
+        </section>
+      }
+
+      <!-- 4. Histórico de Sessões de Leitura (Timeline) -->
+      <section class="secao-card">
+        <div class="secao-header">
+          <div>
+            <h2>Histórico de Sessões de Leitura</h2>
+            <span>{{ livro.sessoes?.length ?? 0 }} registro(s) de leitura</span>
+          </div>
+        </div>
+
+        @if (!livro.sessoes || livro.sessoes.length === 0) {
+          <div class="empty-state">
+            <p>Nenhuma sessão de leitura registrada ainda.</p>
+          </div>
+        } @else {
+          <div class="timeline-lista">
+            @for (sessao of livro.sessoes; track sessao.id) {
+              <div class="timeline-item">
+                <div class="timeline-marcador"></div>
+                <div class="timeline-conteudo">
+                  <div class="timeline-topo">
+                    <span class="timeline-data">
+                      <i class="fa-regular fa-calendar"></i> {{ sessao.dataLeitura | date:'dd/MM/yyyy' }}
+                    </span>
+                    <span class="timeline-badge">
+                      Pág. {{ sessao.paginaInicial }} → {{ sessao.paginaFinal }}
+                      <strong>(+{{ sessao.paginasLidasSessao }} págs.)</strong>
+                    </span>
+                  </div>
+                  @if (sessao.comentario) {
+                    <p class="timeline-comentario">{{ sessao.comentario }}</p>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </section>
     </div>
   }
 </main>

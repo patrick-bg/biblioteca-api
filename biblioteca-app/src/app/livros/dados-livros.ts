@@ -41,6 +41,9 @@ export class DetalhesLivros{
     sagaId?: string | null;
     sagaNome?: string | null;
     volumeSaga?: number | null;
+    resenha?: string | null;
+    sessoes?: SessaoLeituraResumo[];
+
 }
 
 export class FiltroLivro{
@@ -69,4 +72,13 @@ export class LivroBuscaExterna{
     paginasTotais?: number;
     urlCapa?: string;
     autorNome?: string;
+}
+
+export interface SessaoLeituraResumo {
+  id: string;
+  dataLeitura: string;
+  paginaInicial: number;
+  paginaFinal: number;
+  paginasLidasSessao: number;
+  comentario?: string | null;
 }
