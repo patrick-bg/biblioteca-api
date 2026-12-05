@@ -1,0 +1,51 @@
+
+.page-ellipsis {
+  padding: 0 6px;
+  color: var(--texto-secundario);
+  font-weight: 600;
+  user-select: none;
+}
+
+.table-footer {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--texto-secundario);
+}
+
+.pagination {
+    display: flex;
+    gap: 6px;
+}
+
+.page-btn {
+    min-width: 32px;
+    height: 32px;
+    border: 1px solid var(--borda-sutil);
+    background-color: var(--bg-superficie-alt);
+    color: var(--texto-principal);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.2s ease;
+}
+
+.page-btn:hover {
+  background-color: var(--roxo-primario);
+  color: var(--branco);
+  border-color: var(--roxo-primario);
+}
+
+.page-btn.active {
+  background-color: var(--roxo-primario);
+  color: var(--branco);
+  border-color: var(--roxo-primario);
+  font-weight: 600;
+}
+
+.page-btn.disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}

@@ -10,6 +10,7 @@ import { Observable } from 'rxjs';
 import { PageResult } from '../../common/pagination/page-result';
 import { DetalhesAutor } from '../../autores/dados-autor';
 import { EnumLabelPipe } from '../../common/components/enum-label.pipe';
+import { Paginacao } from '../../common/components/paginacao/paginacao';
 
 interface FiltrosForm {
   ano: FormControl<string>;
@@ -28,7 +29,7 @@ interface FiltrosForm {
 
 @Component({
   selector: 'app-listagem-livros',
-  imports: [CommonModule, RouterLink, ReactiveFormsModule, Header, RouterModule, EnumLabelPipe],
+  imports: [CommonModule, RouterLink, ReactiveFormsModule, Header, RouterModule, EnumLabelPipe, Paginacao],
   templateUrl: './listagem-livros.html',
   styleUrl: './listagem-livros.scss',
 })
@@ -145,36 +146,10 @@ export class ListagemLivros implements OnInit {
     this.listarLivros();
   }
 
-  navegarProximo(listagem: PageResult<DetalhesLivros>): void {
-    if(!listagem.last){
-      this.navegar(listagem.number + 1);
-    }
+  abrirDetalhes(id: string): void {
+    if (!id) return;
+    this.router.navigate(['/paginas/detalhes-livro', id]);
   }
 
-  navegarAnterior(listagem: PageResult<DetalhesLivros>): void{
-    if(!listagem.first){
-      this.navegar(listagem.number - 1);
-    }
-  }
-
-  paginas(totalPages: number): number[]{
-    return Array.from( { length: totalPages } , (_value, index) => index);
-  }
-
-  registroInicial(listagem: PageResult<DetalhesLivros>): number {
-    if(listagem.totalElements === 0){
-      return 0;
-    }
-
-    return listagem.number * listagem.size +1;
-  }
-
-  registroFinal(listagem: PageResult<DetalhesLivros>): number {
-    if(listagem.totalElements === 0){
-      return 0;
-    }
-
-    return Math.min( (listagem.number + 1) * listagem.size, listagem.totalElements);
-  }
 
 }

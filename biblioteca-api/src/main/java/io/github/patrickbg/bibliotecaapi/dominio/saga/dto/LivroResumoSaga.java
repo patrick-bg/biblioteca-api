@@ -2,6 +2,7 @@ package io.github.patrickbg.bibliotecaapi.dominio.saga.dto;
 
 import io.github.patrickbg.bibliotecaapi.dominio.livro.model.StatusLivro;
 
+import java.math.BigDecimal;
 import java.util.UUID;
 
 public record LivroResumoSaga(
@@ -9,6 +10,8 @@ public record LivroResumoSaga(
         String titulo,
         Integer volumeSaga,
         String urlCapa,
-        StatusLivro status
+        StatusLivro status,
+        Integer paginasTotais,
+        BigDecimal nota
 ) {
 }

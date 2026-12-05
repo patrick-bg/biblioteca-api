@@ -19,3 +19,44 @@
         grid-column: span 12;
     }
 }
+
+/* Capa do livro na listagem */
+.book-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+
+.card-full,
+.table-card {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.datatable {
+  width: 100%;
+  min-width: 780px; /* Garante legibilidade das 9 colunas sem esmagar textos */
+  border-collapse: collapse;
+
+  th, td {
+    white-space: nowrap; /* Impede que badges, datas e botões quebrem linha feio */
+    padding: 12px 14px;
+  }
+
+  /* Permite que apenas o nome da saga e do autor quebrem linha se forem muito longos */
+  td:nth-child(2),
+  td:nth-child(3) {
+    white-space: normal;
+    min-width: 140px;
+  }
+
+}

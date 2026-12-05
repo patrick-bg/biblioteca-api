@@ -80,6 +80,11 @@ export class DashboardPage implements OnInit{
     });
   }
 
+  abrirDetalhes(idLivro: string) {
+    if (!idLivro) return;
+  this.router.navigate(['/paginas/detalhes-livro', idLivro]);
+  }
+
   calcularPercentualBarra(quantidade: number, lista: { livrosLidos?: number; quantidade?: number; totalPaginasEmSagas?: number }[]): number {
   if (!lista || lista.length === 0) return 0;
 

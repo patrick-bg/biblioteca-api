@@ -84,7 +84,7 @@
         } @else {
           <div class="books-shelf">
             @for (livro of dashboard.leiturasAtuais; track livro.id) {
-              <div class="book-card" (click)="prepararEdicao(livro.id)">
+              <div class="book-card" (click)="abrirDetalhes(livro.id)">
                 <div class="book-cover-wrapper">
                   <img 
                     [src]="livro.urlCapa || 'assets/capa-padrao.png'" 
@@ -126,7 +126,7 @@
         } @else {
           <div class="books-shelf">
             @for (livro of dashboard.leiturasFinalizadasNoAno; track livro.id) {
-              <div class="book-card"  (click)="prepararEdicao(livro.id)" >
+              <div class="book-card"  (click)="abrirDetalhes(livro.id)" >
                 <div class="book-cover-wrapper">
                   <img 
                     [src]="livro.urlCapa || 'assets/capa-padrao.png'" 
@@ -169,7 +169,7 @@
         } @else {
           <div class="books-shelf books-shelf-horizontal">
             @for (livro of dashboard.livrosNotaCinco; track livro.id) {
-              <div class="book-card"  (click)="prepararEdicao(livro.id)" >
+              <div class="book-card"  (click)="abrirDetalhes(livro.id)" >
                 <div class="book-cover-wrapper">
                   <img 
                     [src]="livro.urlCapa || 'assets/capa-padrao.png'" 
@@ -207,7 +207,7 @@
         } @else {
           <div class="books-shelf books-shelf-horizontal">
             @for (livro of dashboard.livrosBacklog; track livro.id) {
-              <div class="book-card" (click)="prepararEdicao(livro.id)">
+              <div class="book-card" (click)="abrirDetalhes(livro.id)">
                 <div class="book-cover-wrapper">
                   <img
                     [src]="livro.urlCapa || 'assets/capa-padrao.png'"
@@ -534,7 +534,7 @@
         </div>
 
         @if (dadosSagas.sagaMaisPaginas?.urlCapa; as capaMaior) {
-          <img [src]="capaMaior" [alt]="dadosSagas.sagaMaisPaginas?.nome" class="metric-card-cover" />
+          <img [src]="capaMaior" [alt]="dadosSagas.sagaMaisPaginas?.nome" class="metric-card-cover"/>
         }
       </div>
 

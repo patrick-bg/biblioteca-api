@@ -11,6 +11,7 @@ import { DetalhesSagas } from '../dados-sagas';
 import { DetalhesAutor } from '../../autores/dados-autor';
 import { DetalhesLivros } from '../../livros/dados-livros';
 import { __values } from 'tslib';
+import { Paginacao } from '../../common/components/paginacao/paginacao';
 
 interface FiltrosForm{
   autorId: FormControl<string>;
@@ -22,7 +23,7 @@ interface FiltrosForm{
 
 @Component({
   selector: 'app-listagem-sagas',
-  imports: [CommonModule, RouterLink,Header, RouterModule, ReactiveFormsModule],
+  imports: [CommonModule, RouterLink,Header, RouterModule, ReactiveFormsModule, Paginacao],
   templateUrl: './listagem-sagas.html',
   styleUrl: './listagem-sagas.scss',
 })
@@ -115,34 +116,9 @@ export class ListagemSagas implements OnInit{
     this.listarSagas();
   }
 
-  navegarProximo(listagem: PageResult<DetalhesSagas>): void{
-    if(!listagem.last){
-      this.navegar(listagem.number + 1);
-    }
-  }
-
-  navegarAnterior(listagem : PageResult<DetalhesSagas>): void{
-    if(!listagem.first){
-      this.navegar(listagem.number - 1);
-    }
-  }
-
-  paginas(totalPages : number) : number[]{
-    return Array.from( {length : totalPages} , (__value, index) => index);
-  }
-
-  registroInicial(listagem: PageResult<DetalhesSagas>) : number{
-    if(listagem.totalElements === 0){
-      return 0;
-    }
-    return listagem.number * listagem.size + 1;
-  }
-
-  registroFinal(listagem: PageResult<DetalhesSagas>) : number{
-    if(listagem.totalElements === 0){
-      return 0;
-    }
-    return Math.min( (listagem.number + 1) * listagem.size, listagem.totalElements);
+  abrirDetalhes(id: string): void {
+    if (!id) return;
+    this.router.navigate(['/paginas/detalhes-saga', id]);
   }
 
 }

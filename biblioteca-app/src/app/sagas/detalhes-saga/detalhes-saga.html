@@ -1,0 +1,113 @@
+<app-header titulo="Detalhes da Saga"></app-header>
+
+<main class="content">
+    @if(saga$ | async; as saga) {
+        <div class="detalhes-container">
+            <!-- Botões de ação -->
+            <div class="acoes-topo">
+                <button type="button" class="btn-secondary" [routerLink]="['/paginas/listagem-sagas']">
+                    <i class="fa-solid fa-arrow-left"></i> Voltar
+                </button>
+
+                <button type="button" class="btn-primary" (click)="irParaEdicao(saga.id)">
+                    <i class="fa-solid fa-pen"></i> Editar Saga
+                </button>
+            </div>
+
+            <!-- Card principal -->
+            <div class="saga-detalhes-card">
+                <div class="capa-coluna">
+                    <img [src]="obterCapaPrincipal(saga.livros)" [alt]="saga.nome" class="capa-grande">
+                    @if (calcularNotaMedia(saga.livros); as media) {
+                        <div class="nota-destaque">★ {{ media | number:'1.1-1' }} / 5.0</div>
+                    }
+                </div>
+
+                <div class="info-coluna">
+                    <div class="titulo-header">
+                        <span class="status-pill">
+                            Saga
+                        </span>
+                        <h1>{{ saga.nome }}</h1>
+                        <p class="autor-subtitulo">
+                            por <strong>{{ saga.autorNome || 'Vários autores' }}</strong>
+                        </p>
+                    </div>
+
+                    <!-- Barra progresso-->
+                     <div class="progresso-box">
+                        <div class="progresso-texto">
+                            <span>Progresso da saga</span>
+                            <strong>
+                                {{ contarLidos(saga.livros) }} / {{ saga.livrosPrevistos ?? saga.livros?.length }} livros concluídos
+                                ({{ calcularPercentual(saga) }}%)
+                            </strong>
+                        </div>
+                        <div class="bar-track">
+                            <div class="bar-fill completed" [style.width.%]="calcularPercentual(saga)"></div>
+                        </div>
+                     </div>
+
+                     <!-- Indicadores -->
+                    <div class="metadados-grid">
+                        <div class="meta-item">
+                            <span class="meta-label">Livros Previstos</span>
+                            <strong>{{ saga.livrosPrevistos ?? 'Não definido' }}</strong>
+                        </div>
+
+                        <div class="meta-item">
+                            <span class="meta-label">Volumes Cadastrados</span>
+                            <strong>{{ saga.livros?.length }} livro(s)</strong>
+                        </div>
+
+                        <div class="meta-item">
+                            <span class="meta-label">Total de páginas</span>
+                            <strong>{{ somarPaginas(saga.livros) | number}} págs.</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vitrine de Volumes -->
+            <div class="chart-panel metric-card-reading">
+                <div class="chart-header">
+                    <div>
+                        <h2>Volumes da Saga</h2>
+                        <span>Clique em um livro para ver seus detalhes</span>
+                    </div>
+                </div>
+                
+                @if(saga.livros?.length === 0){
+                    <div class="empty-state">
+                        <p>Nenhum livro vinculado a esta saga ainda.</p>
+                    </div>
+                } @else {
+                    <div class="books-shelf">
+                        @for (livro of saga.livros; track livro.id) {
+                            <div class="book-card" (click)="abrirDetalhesLivro(livro.id)">
+                                <div class="book-cover-wrapper">
+                                    <img 
+                                        [src]="livro.urlCapa || 'assets/capa-padrao.png'" 
+                                        [alt]="livro.titulo"
+                                        class="book-cover">
+                                        @if (livro.volumeSaga) {
+                                            <span class="book-badge reading">Vol. {{ livro.volumeSaga }}</span>
+                                        }
+                                </div>
+                                <div class="book-details">
+                                    <strong class="book-title" [title]="livro.titulo">{{ livro.titulo }}</strong>
+                                    <small class="book-meta">
+                                        {{ livro.status | enumLabel }}
+                                        @if(livro.nota) {
+                                            • ★ {{ livro.nota | number:'1.1-1' }}
+                                        }
+                                    </small>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</main>

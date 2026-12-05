@@ -1,0 +1,116 @@
+<app-header titulo="Detalhes do Livro"></app-header>
+
+<main class="content">
+  @if (livro$ | async; as livro) {
+    <div class="detalhes-container">
+      <!-- Barra de ações superior -->
+      <div class="acoes-topo">
+        <button type="button" class="btn-secondary" [routerLink]="['/paginas/dashboard']">
+          <i class="fa-solid fa-arrow-left"></i> Voltar
+        </button>
+
+        <button type="button" class="btn-primary" (click)="irParaEdicao(livro.id)">
+          <i class="fa-solid fa-pen"></i> Editar Livro
+        </button>
+      </div>
+
+      <!-- Card Principal -->
+      <div class="livro-detalhes-card">
+        <!-- Coluna da Capa -->
+        <div class="capa-coluna">
+          <img
+            [src]="livro.urlCapa || 'assets/capa-padrao.png'"
+            [alt]="livro.titulo"
+            class="capa-grande"
+          />
+          @if (livro.nota) {
+            <div class="nota-destaque">
+              ★ {{ livro.nota | number:'1.1-1' }} / 5.0
+            </div>
+          }
+        </div>
+
+        <!-- Coluna das Informações -->
+        <div class="info-coluna">
+          <div class="titulo-header">
+            <span class="status-pill">{{ livro.status | enumLabel }}</span>
+            <h1>{{ livro.titulo }}</h1>
+            <p class="autor-subtitulo">por <strong>{{ livro.autorNome }}</strong></p>
+
+            @if (livro.sagaNome) {
+              <p class="saga-tag">
+                <i class="fa-solid fa-layer-group"></i>
+                Saga: <strong>{{ livro.sagaNome }}</strong>
+                @if (livro.volumeSaga) {
+                  <span>(Volume {{ livro.volumeSaga }})</span>
+                }
+              </p>
+            }
+          </div>
+
+          <!-- Barra de progresso de páginas -->
+          <div class="progresso-box">
+            <div class="progresso-texto">
+              <span>Progresso de leitura</span>
+              <strong>
+                {{ livro.paginasLidas }} / {{ livro.paginasTotais }} páginas
+                ({{ calcularProgresso(livro.paginasLidas, livro.paginasTotais) }}%)
+              </strong>
+            </div>
+            <div class="bar-track">
+              <div
+                class="bar-fill completed"
+                [style.width.%]="calcularProgresso(livro.paginasLidas, livro.paginasTotais)">
+              </div>
+            </div>
+          </div>
+
+          <!-- Grid de Metadados -->
+          <div class="metadados-grid">
+            <div class="meta-item">
+              <span class="meta-label">Data de Publicação</span>
+              <strong>{{ livro.dataPublicacao | date:'dd/MM/yyyy' }}</strong>
+            </div>
+
+            <div class="meta-item">
+              <span class="meta-label">Total de Páginas</span>
+              <strong>{{ livro.paginasTotais | number }} págs.</strong>
+            </div>
+
+            <div class="meta-item">
+              <span class="meta-label">Preço Pago</span>
+              <strong>{{ livro.preco | currency:'BRL':'symbol':'1.2-2' }}</strong>
+            </div>
+
+            <div class="meta-item">
+              <span class="meta-label">Editora</span>
+              <strong>{{ livro.editora }}</strong>
+            </div>
+
+            <div class="meta-item">
+              <span class="meta-label">Gênero</span>
+              <strong>{{ livro.genero | enumLabel }}</strong>
+            </div>
+
+            <div class="meta-item">
+              <span class="meta-label">Formato / Idioma</span>
+              <strong>{{ livro.formato | enumLabel }} • {{ livro.idioma | enumLabel }}</strong>
+            </div>
+
+            <div class="meta-item">
+              <span class="meta-label">ISBN</span>
+              <strong>{{ livro.isbn }}</strong>
+            </div>
+
+            @if (livro.lidoEm) {
+              <div class="meta-item">
+                <span class="meta-label">Concluído em</span>
+                <strong>{{ livro.lidoEm }}</strong>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</main>

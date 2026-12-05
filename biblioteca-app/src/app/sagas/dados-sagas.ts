@@ -27,6 +27,8 @@ export class LivroResumoSaga{
     volumeSaga?: string;
     urlCapa!: string;
     status!: StatusLivro;
+    paginasTotais!: number;
+    nota!: number;
 }
 
 export class FiltroSaga{
