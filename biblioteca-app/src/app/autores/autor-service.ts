@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { DadosAutorForm, DetalhesAutor } from './dados-autor';
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { DadosAutorForm, DetalhesAutor, FiltroAutor } from './dados-autor';
 import { Observable } from 'rxjs';
 import { PageResult } from '../common/pagination/page-result';
 
@@ -31,6 +31,33 @@ export class AutorService {
 
   deletar(id: string) : Observable<void>{
     return this.http.delete<void>(`${this.baseUrl}/${id}`);
+  }
+
+  listarTodos(filtros : FiltroAutor) : Observable<PageResult<DetalhesAutor>>{
+    let params = new HttpParams();
+
+    if(filtros.nome){
+      params = params.set('nome', filtros.nome);
+    }
+
+    if(filtros.generoAutor){
+      params = params.set('autor-genero',filtros.generoAutor);
+    }
+
+    if(filtros.paisOrigem){
+      params = params.set('pais-origem', filtros.paisOrigem);
+    }
+
+    if(filtros.statusAutor){
+      params = params.set('autor-status', filtros.statusAutor);
+    }
+
+    let page = filtros.page ?? 0;
+    let size = filtros.size ?? 10;
+
+    params = params.set('page', page).set('size', size);
+
+    return this.http.get<PageResult<DetalhesAutor>>(this.baseUrl, {params});
   }
 
 }

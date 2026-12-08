@@ -11,10 +11,78 @@
 
         <div class="table-card">
             
+            <form [formGroup]="form" class="form" (ngSubmit)="aplicarFiltros()" >
+                <div class="filtros-grid">
+                    <div class="form-group filtro-col">
+                        <label for="generoAutor">Genero Autor(a):</label>
+                        <select name="generoAutor" id="generoAutor" formControlName="generoAutor">
+                            <option value="">Todos</option>
+                            <option value="MASCULINO">Masculino</option>
+                            <option value="FEMININO">Feminino</option>
+                            <option value="NEUTRO">Não-binário</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group filtro-col">
+                        <label for="statusAutor">Status do Autor(a):</label>
+                        <select name="statusAutor" id="statusAutor" formControlName="statusAutor">
+                            <option value="">Todos</option>
+                            <option value="VIVO">Vivo</option>
+                            <option value="FALECIDO">Falecido</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group filtro-col">
+                        <label for="paisOrigem">País de origem do Autor(a):</label>
+                        <select name="paisOrigem" id="paisOrigem" formControlName="paisOrigem">
+                            <option value="">Todos</option>
+                            <option value="BRASIL">Brasil</option>
+                            <option value="EUA">EUA</option>
+                            <option value="REINO_UNIDO">Reino Unido</option>
+                            <option value="JAPAO">Japão</option>
+                            <option value="CHINA">China</option>
+                            <option value="GRECIA">Grécia</option>
+                            <option value="PORTUGAL">Portugal</option>
+                            <option value="ESPANHA">Espanha</option>
+                            <option value="HOLANDA">Holanda</option>
+                            <option value="RUSSIA">Russia</option>
+                            <option value="ALEMANHA">Alemanha</option>
+                            <option value="CANADA">Canadá</option>
+                            <option value="POLONIA">Polônia</option>
+                            <option value="ISRAEL">Israel</option>
+                            <option value="CHILE">Chile</option>
+                            <option value="IRLANDA">Irlanda</option>
+                            <option value="ITALIA">Italia</option>
+                            <option value="SUICA">Suíça</option>
+                            <option value="FRANCA">França</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group filtro-col">
+                        <label for="nome">Nome do Autor(a):</label>
+                        <input list="lista-autores" name="nome" id="nome" formControlName="nome">
+                        <datalist id="lista-autores">
+                            @for (autor of autores; track autor.nome) {
+                                <option [value]="autor"></option>
+                            }
+                        </datalist>
+                    </div>
+
+                </div>
+
+                <div class="form-actions filtros-actions">
+                    <button type="submit" class="btn-primary">Filtrar</button>
+                    <button type="button" class="btn-secondary" (click)="limparFiltros()">
+                        Limpar
+                    </button>
+                </div>
+            </form>
+
+
             @if (listagem$ | async; as listagem) {
                 <table class="datatable">
                     <thead>
-                        <tr>
+                        <tr class="text-center">
                             <th>Nome</th>
                             <th>Genero</th>
                             <th>Idade</th>

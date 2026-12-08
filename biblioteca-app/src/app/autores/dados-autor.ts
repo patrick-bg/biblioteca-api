@@ -17,5 +17,13 @@ export class DetalhesAutor{
     dataFalecimento?: Date;
     generoAutor!: string;
     paisOrigem!: string;
-        
+}
+
+export class FiltroAutor{
+    nome?: string;
+    generoAutor?: string;
+    statusAutor?: StatusAutor;
+    paisOrigem?: string;
+    page?: number;
+    size?: number;
 }

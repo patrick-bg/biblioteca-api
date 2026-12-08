@@ -7,22 +7,31 @@ import io.github.patrickbg.bibliotecaapi.dominio.autor.dto.AutorDetalhes;
 import io.github.patrickbg.bibliotecaapi.dominio.autor.dto.AutorForm;
 import io.github.patrickbg.bibliotecaapi.dominio.autor.mapper.AutorMapper;
 import io.github.patrickbg.bibliotecaapi.dominio.autor.model.AutorEntity;
+import io.github.patrickbg.bibliotecaapi.dominio.autor.model.GeneroAutor;
+import io.github.patrickbg.bibliotecaapi.dominio.autor.model.PaisOrigemAutor;
+import io.github.patrickbg.bibliotecaapi.dominio.autor.model.StatusAutor;
 import io.github.patrickbg.bibliotecaapi.dominio.livro.LivroRepository;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.UUID;
+
+import static io.github.patrickbg.bibliotecaapi.dominio.autor.AutorSpecs.*;
 
 @Service
 public class AutorService {
 
     @Autowired
     private AutorRepository autorRepository;
+
+    @Autowired
+    private AutorMapper autorMapper;
 
     @Autowired
     private LivroRepository livroRepository;
@@ -62,7 +71,37 @@ public class AutorService {
         autorRepository.save(entity);
     }
 
-    public Page<AutorDetalhes> listar (PageRequest pageRequest){
+    public Page<AutorDetalhes> listarAutores (
+            PageRequest pageRequest,
+            GeneroAutor generoAutor,
+            PaisOrigemAutor paisOrigemAutor,
+            String nome,
+            StatusAutor statusAutor){
+        Specification<AutorEntity> spec = Specification.unrestricted();
+
+        if(generoAutor != null){
+            spec = spec.and(generoAutorEqual(generoAutor));
+        }
+
+        if(paisOrigemAutor != null){
+            spec = spec.and(paisOrigemEqual(paisOrigemAutor));
+        }
+
+        if(nome != null){
+            spec = spec.and(nomeLike(nome));
+        }
+
+        if(statusAutor != null){
+            spec = spec.and(statusAutorEqual(statusAutor));
+        }
+
+        var result = autorRepository.findAll(spec,pageRequest);
+
+        return result.map(autorMapper::toDetalhes);
+    }
+
+    public Page<AutorDetalhes> listar (
+            PageRequest pageRequest){
         return autorRepository.findAll(pageRequest).map(mapper::toDetalhes);
     }
 

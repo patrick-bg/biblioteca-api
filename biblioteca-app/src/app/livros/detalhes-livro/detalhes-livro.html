@@ -113,7 +113,7 @@
       </div>
 
        <!-- 2. Registrar Nova Sessão de Leitura (visível enquanto não atingiu o total de páginas) -->
-      @if ((livro.paginasLidas ?? 0) < (livro.paginasTotais ?? 0)) {
+      @if ((livro.paginasLidas ?? 0) < (livro.paginasTotais)) {
         <section class="secao-card">
           <div class="secao-header">
             <div>
@@ -136,7 +136,7 @@
                   type="number"
                   formControlName="paginaFinal"
                   [min]="(livro.paginasLidas ?? 0) + 1"
-                  [max]="livro.paginasTotais ?? 9999"
+                  [max]="livro.paginasTotais"
                   [placeholder]="'Ex: ' + ((livro.paginasLidas ?? 0) + 20)"
                   class="form-control"
                 />
