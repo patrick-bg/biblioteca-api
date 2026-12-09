@@ -17,6 +17,7 @@ interface CadastroAutorForm{
   dataFalecimento: FormControl<string>;
   generoAutor: FormControl<string>;
   paisOrigem: FormControl<string>;
+  foto: FormControl<string>;
 }
 
 @Component({
@@ -41,7 +42,8 @@ export class CadastroAutor implements OnInit {
       dataNascimento: new FormControl<string>('', {nonNullable: true, validators: [Validators.required, validarDataFutura] }),
       dataFalecimento: new FormControl<string>('', {nonNullable: true, validators: validarDataFutura}),
       generoAutor: new FormControl<string> ('', {nonNullable: true, validators: Validators.required}),
-      paisOrigem: new FormControl<string>('', {nonNullable: true, validators: Validators.required})
+      paisOrigem: new FormControl<string>('', {nonNullable: true, validators: Validators.required}),
+      foto: new FormControl<string>('', {nonNullable:true})
     },
     { validators: validarDatasAutor }
   );
@@ -82,7 +84,8 @@ export class CadastroAutor implements OnInit {
           dataNascimento: autor.dataNascimento ? new Date(autor.dataNascimento).toISOString().split('T')[0] : '',
           dataFalecimento: autor.dataFalecimento ? new Date(autor.dataFalecimento).toISOString().split('T')[0] : '',
           generoAutor: autor.generoAutor,
-          paisOrigem: autor.paisOrigem
+          paisOrigem: autor.paisOrigem,
+          foto: autor.foto,
         });
       },
       error: () => this.toast.error('Erro ao carregar os dados do autor.')

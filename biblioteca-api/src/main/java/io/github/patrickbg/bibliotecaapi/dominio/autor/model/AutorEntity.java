@@ -45,8 +45,12 @@ public class AutorEntity {
     @Column(name = "pais", nullable = false)
     private PaisOrigemAutor paisOrigem;
 
+    @Column(name = "foto")
+    private String foto;
+
     @OneToMany(mappedBy = "autor", fetch = FetchType.LAZY)
-    private List<LivroEntity> livros;
+    @OrderBy("titulo ASC")
+    private List<LivroEntity> livros = new ArrayList<>();
 
     @OneToMany(mappedBy = "autor")
     private List<SagaEntity> sagas = new ArrayList<>();

@@ -2,8 +2,10 @@ package io.github.patrickbg.bibliotecaapi.dominio.autor.dto;
 
 import io.github.patrickbg.bibliotecaapi.dominio.autor.model.GeneroAutor;
 import io.github.patrickbg.bibliotecaapi.dominio.autor.model.StatusAutor;
+import io.github.patrickbg.bibliotecaapi.dominio.dashboard.dto.LivroResumoCard;
 
 import java.time.LocalDate;
+import java.util.List;
 
 public record AutorDetalhes(
         String id,
@@ -12,6 +14,8 @@ public record AutorDetalhes(
         LocalDate dataFalecimento,
         StatusAutor statusAutor,
         GeneroAutor generoAutor,
-        String paisOrigem
+        String paisOrigem,
+        String foto,
+        List<LivroResumoCard> livros
 ) {
 }

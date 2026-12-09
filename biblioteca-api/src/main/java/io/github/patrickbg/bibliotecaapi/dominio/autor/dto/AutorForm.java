@@ -4,6 +4,7 @@ import io.github.patrickbg.bibliotecaapi.dominio.autor.model.GeneroAutor;
 import io.github.patrickbg.bibliotecaapi.dominio.autor.model.StatusAutor;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
 
 import java.time.LocalDate;
 
@@ -18,5 +19,10 @@ public record AutorForm(
         StatusAutor statusAutor,
         LocalDate dataFalecimento,
         @NotNull(message = "Campo obrigatório.")
-        String paisOrigem) {
+        String paisOrigem,
+        @Pattern(
+                regexp = "^https?://[^\s/$.?#].[^\s]*$",
+                message = "Informe uma URL HTTP ou HTTPS válida"
+        )
+        String foto) {
 }

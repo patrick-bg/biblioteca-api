@@ -1,0 +1,117 @@
+<app-header titulo="Detalhes do Autor(a)"></app-header>
+
+<main class="content">
+    @if (autor$ | async; as autor) {
+        <div class="detalhes-container">
+            <!-- Botões de ação -->
+             <div class="acoes-topo">
+                <button type="button" class="btn-secondary" [routerLink]="['/paginas/listagem-autores']">
+                    <i class="fa-solid fa-arrow-left"></i> Voltar
+                </button>
+
+                <button type="button" class="btn-primary" (click)="irParaEdicao(autor.id)">
+                    <i class="fa-solid fa-pen"></i> Editar Autor(a)
+                </button>
+             </div>
+
+             <!-- Card principal -->
+             <div class="autor-detalhes-card">
+                <div class="foto-coluna">
+                    <img [src]="autor.foto || 'assets/avatar-padrao.png'" [alt]="autor.nome" class="foto-autor">
+                    @if(calcularNotaMedia(autor.livros); as media) {
+                        <div class="nota-destaque">★ {{ media | number:'1.1-1' }} / 5.0</div>
+                    }
+                </div>
+
+                <div class="info-coluna">
+                    <div class="titulo-header">
+                        <span class="status-pill">
+                            Autor(a)
+                        </span>
+                        <h1>{{ autor.nome }}</h1>
+                    </div>
+
+                    <!-- Metadados -->
+                     <div class="metadados-grid">
+                        <div class="meta-item">
+                            <span class="meta-label">Páis de Origem</span>
+                            <strong>{{ autor.paisOrigem | enumLabel}}</strong>
+                        </div>
+
+                        <div class="meta-item">
+                            <span class="meta-label">Gênero</span>
+                            <strong>{{ autor.generoAutor | enumLabel}}</strong>
+                        </div>
+
+                        <div class="meta-item">
+                            <span class="meta-label">Data Nascimento</span>
+                            <strong>
+                                @if (autor.dataNascimento) {
+                                    {{ autor.dataNascimento | date:'dd/MM/yyyy'}}
+                                    @if(calcularIdade(autor.dataNascimento, autor.dataFalecimento); as idade){
+                                        <span>({{ idade }} anos)</span>
+                                        @if (autor.dataFalecimento) {
+                                            <br>
+                                            <span>
+                                                Falecimento: {{ autor.dataFalecimento | date:'dd/MM/yyyy'}}</span>
+                                        }
+                                    }
+                                }@else {
+                                    Não informada
+                                }
+                            </strong>
+                        </div>
+
+                        <div class="meta-item">
+                            <span class="meta-label">Obras na estante</span>
+                            <strong>
+                                {{ autor.livros?.length ?? 0 }} livro(s) - 
+                                ({{contarLidos(autor.livros)}} lido(s))
+                            </strong>
+                        </div>
+                     </div>
+                </div>
+             </div>
+
+             <!-- Vitrine de livros -->
+              <div class="chart-panel">
+                <div class="chart-header">
+                    <div>
+                        <h2>Livros na estante</h2>
+                        <span>Clique em um livro para ver seus detalhes</span>
+                    </div>
+                </div>
+
+                @if (!autor.livros || autor.livros.length === 0) {
+                    <div class="empty-state">
+                        <p>Nenhum livro cadastrado para este autor ainda.</p>
+                    </div>
+                }@else {
+                    <div class="books-shelf">
+                        @for (livro of autor.livros; track livro.id) {
+                            <div class="book-card" (click)="abrirDetalhesLivro(livro.id)">
+                                <div class="book-cover-wrapper">
+                                    <img 
+                                        [src]="livro.urlCapa || 'assets/capa-padrao.png'" 
+                                        [alt]="livro.titulo"
+                                        class="book-cover">
+                                </div>
+                                <div class="book-details">
+                                    <strong class="book-title" [title]="livro.titulo">{{ livro.titulo }}</strong>
+                                    <small class="book-meta">
+                                        {{ livro.status | enumLabel}}
+                                        @if(livro.nota) {
+                                            • ★ {{ livro.nota | number:'1.1-1' }}
+                                        }
+                                    </small>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+
+              </div>
+        </div>
+    }
+
+</main>

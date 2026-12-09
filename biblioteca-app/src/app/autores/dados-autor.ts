@@ -1,3 +1,5 @@
+import { StatusLivro } from "../livros/dados-livros";
+
 export type StatusAutor = 'VIVO' | 'FALECIDO' ;
 
 export class DadosAutorForm{
@@ -7,6 +9,7 @@ export class DadosAutorForm{
     dataFalecimento?: Date;
     generoAutor!: string;
     paisOrigem!: string;
+    foto!: string;
 }
 
 export class DetalhesAutor{
@@ -17,6 +20,8 @@ export class DetalhesAutor{
     dataFalecimento?: Date;
     generoAutor!: string;
     paisOrigem!: string;
+    foto!: string;
+    livros?: LivroResumoAutor[];
 }
 
 export class FiltroAutor{
@@ -26,4 +31,13 @@ export class FiltroAutor{
     paisOrigem?: string;
     page?: number;
     size?: number;
+}
+
+export class LivroResumoAutor{
+    id!: string;
+    titulo!: string;
+    urlCapa!: string;
+    status!: StatusLivro;
+    paginasTotais!: number;
+    nota!: number;
 }

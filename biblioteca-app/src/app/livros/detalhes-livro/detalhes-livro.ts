@@ -141,4 +141,13 @@ export class DetalhesLivro implements OnInit {
   private hojeIso(): string {
     return new Date().toISOString().split('T')[0];
   }
+
+  abrirDetalhesAutor(id : string) : void{
+    if(!id) return;
+    this.router.navigate(['/paginas/detalhes-autor', id]);
+  }
+
+  abrirDetalhesSaga(idSaga: string | undefined | null): void {
+    this.router.navigate(['/paginas/detalhes-saga', idSaga]);
+  }
 }

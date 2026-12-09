@@ -77,4 +77,10 @@ export class DetalhesSaga implements OnInit {
     const comCapa = livros?.find((l) => !!l.urlCapa);
     return comCapa?.urlCapa || 'assets/capa-padrao.png';
   }
+
+  abrirDetalhesAutor(id : string | undefined) : void{
+    if(!id) return;
+    this.router.navigate(['/paginas/detalhes-autor', id]);
+  }
+
 }

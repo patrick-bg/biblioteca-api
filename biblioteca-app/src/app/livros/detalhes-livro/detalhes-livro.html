@@ -35,12 +35,12 @@
           <div class="titulo-header">
             <span class="status-pill">{{ livro.status | enumLabel }}</span>
             <h1>{{ livro.titulo }}</h1>
-            <p class="autor-subtitulo">por <strong>{{ livro.autorNome }}</strong></p>
+            <p class="autor-subtitulo" (click)="abrirDetalhesAutor(livro.autorId)">por <strong>{{ livro.autorNome }}</strong></p>
 
             @if (livro.sagaNome) {
               <p class="saga-tag">
                 <i class="fa-solid fa-layer-group"></i>
-                Saga: <strong>{{ livro.sagaNome }}</strong>
+                Saga: <strong (click)="abrirDetalhesSaga(livro.sagaId)">{{ livro.sagaNome }}</strong>
                 @if (livro.volumeSaga) {
                   <span>(Volume {{ livro.volumeSaga }})</span>
                 }
@@ -105,7 +105,7 @@
             @if (livro.lidoEm) {
               <div class="meta-item">
                 <span class="meta-label">Concluído em</span>
-                <strong>{{ livro.lidoEm }}</strong>
+                <strong>{{ livro.lidoEm | date: 'MM/yyyy' }}</strong>
               </div>
             }
           </div>

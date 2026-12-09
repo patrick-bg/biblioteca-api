@@ -43,6 +43,11 @@ export const routes: Routes = [
                 component: ListagemAutores
             },
             {
+                path: 'detalhes-autor/:id',
+                loadComponent: () =>
+                    import('./autores/detalhes-autor/detalhes-autores').then((m) => m.DetalhesAutores),
+            },
+            {
                 path: 'cadastro-livros',
                 component: CadastroLivro
             },

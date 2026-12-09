@@ -29,7 +29,7 @@
                             Saga
                         </span>
                         <h1>{{ saga.nome }}</h1>
-                        <p class="autor-subtitulo">
+                        <p class="autor-subtitulo" (click)="abrirDetalhesAutor(saga.autorId)">
                             por <strong>{{ saga.autorNome || 'Vários autores' }}</strong>
                         </p>
                     </div>
