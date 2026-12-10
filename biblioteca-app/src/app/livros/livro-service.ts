@@ -127,4 +127,14 @@ export class LivroService {
   ): Observable<DetalhesLivros> {
     return this.http.patch<DetalhesLivros>(`${this.baseUrl}/${livroId}/resenha`, dados);
   }
+
+  adicionarCitacao( 
+    livroId : string, 
+    dados : {texto : string, pagina : number | null} ) : Observable<DetalhesLivros> {
+      return this.http.post<DetalhesLivros>(`${this.baseUrl}/${livroId}/citacoes`, dados);
+    }
+
+  removerCitacao( livroId : string, citacaoId : string ) : Observable<DetalhesLivros> {
+    return this.http.delete<DetalhesLivros>(`${this.baseUrl}/${livroId}/citacoes/${citacaoId}`);
+  }
 }

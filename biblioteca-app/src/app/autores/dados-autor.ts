@@ -22,6 +22,7 @@ export class DetalhesAutor{
     paisOrigem!: string;
     foto!: string;
     livros?: LivroResumoAutor[];
+    citacoes?: CitacaoResumo[];
 }
 
 export class FiltroAutor{
@@ -40,4 +41,12 @@ export class LivroResumoAutor{
     status!: StatusLivro;
     paginasTotais!: number;
     nota!: number;
+}
+
+export interface CitacaoResumo{
+    id: string;
+    texto: string;
+    pagina?: number | null;
+    livroId: string;
+    livroTitulo: string;
 }

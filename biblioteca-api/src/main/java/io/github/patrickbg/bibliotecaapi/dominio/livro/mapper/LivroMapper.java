@@ -1,6 +1,8 @@
 package io.github.patrickbg.bibliotecaapi.dominio.livro.mapper;
 
 import io.github.patrickbg.bibliotecaapi.dominio.autor.model.AutorEntity;
+import io.github.patrickbg.bibliotecaapi.dominio.citacao.dto.CitacaoResumo;
+import io.github.patrickbg.bibliotecaapi.dominio.citacao.model.CitacaoEntity;
 import io.github.patrickbg.bibliotecaapi.dominio.livro.dto.LivroDetalhes;
 import io.github.patrickbg.bibliotecaapi.dominio.livro.dto.LivroForm;
 import io.github.patrickbg.bibliotecaapi.dominio.livro.dto.SessaoLeituraResumo;
@@ -19,6 +21,7 @@ public interface LivroMapper {
     @Mapping(target = "autor", source = "autor")
     @Mapping(target = "saga", source = "saga")
     @Mapping(target = "sessoes", ignore = true)
+    @Mapping(target = "citacoes", ignore = true)
     LivroEntity toEntity(LivroForm form, AutorEntity autor, SagaEntity saga);
 
     @Mapping(target = "autorNome", source = "autor.nome")
@@ -31,9 +34,14 @@ public interface LivroMapper {
     @Mapping(target = "autor", ignore = true)
     @Mapping(target = "saga", ignore = true)
     @Mapping(target = "sessoes", ignore = true)
+    @Mapping(target = "citacoes", ignore = true)
     void updateEntityFromForm(LivroForm form, @MappingTarget LivroEntity entity);
 
     SessaoLeituraResumo toSessaoResumo(SessaoLeituraEntity sessao);
+
+    @Mapping(target = "livroId", source = "livro.id")
+    @Mapping(target = "livroTitulo", source = "livro.titulo")
+    CitacaoResumo toCitacaoResumo(CitacaoEntity citacao);
 
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "autor", ignore = true)

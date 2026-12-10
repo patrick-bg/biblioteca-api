@@ -39,6 +39,12 @@ export class DetalhesLivro implements OnInit {
     resenha: new FormControl<string | null>(null),
   });
 
+  // Formulário para registro de citação
+  formCitacao = new FormGroup({
+    texto: new FormControl<string>('', {nonNullable: true, validators: Validators.required}),
+    pagina: new FormControl<number | null>(null, [Validators.min(1)]),
+  });
+
   ngOnInit(): void {
     this.route.paramMap
       .pipe(
@@ -149,5 +155,35 @@ export class DetalhesLivro implements OnInit {
 
   abrirDetalhesSaga(idSaga: string | undefined | null): void {
     this.router.navigate(['/paginas/detalhes-saga', idSaga]);
+  }
+
+  adicionarCitacao(livro : DetalhesLivros) : void {
+    if(this.formCitacao.invalid){
+      this.formCitacao.markAllAsTouched();
+      return;
+    }
+
+    const {texto, pagina} = this.formCitacao.getRawValue();
+    this.service.adicionarCitacao(livro.id, {texto: texto.trim(), pagina}).subscribe({
+      next: (atualizado) => {
+        this.toast.success('Citação salva!');
+        this.formCitacao.reset({texto : '', pagina : null});
+        this.atualizarEstadoLivro(atualizado);
+      },
+      error: (err) => {
+          const msg = err?.error?.erros?.[0]?.mensagem || 'Erro ao salvar citação.';
+          this.toast.error(msg);
+      },
+    });
+  }
+
+  removerCitacao(livro : DetalhesLivros, citacaoId: string) : void {
+    this.service.removerCitacao(livro.id, citacaoId).subscribe({
+      next: (atualizado) => {
+        this.toast.success('Citação removida');
+        this.atualizarEstadoLivro(atualizado);
+      },
+      error : () => this.toast.error('Erro ao remover a citação.'),
+    });
   }
 }

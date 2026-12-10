@@ -7,6 +7,8 @@ import io.github.patrickbg.bibliotecaapi.dominio.autor.AutorRepository;
 import io.github.patrickbg.bibliotecaapi.dominio.autor.model.AutorEntity;
 import io.github.patrickbg.bibliotecaapi.dominio.autor.model.GeneroAutor;
 import io.github.patrickbg.bibliotecaapi.dominio.autor.model.PaisOrigemAutor;
+import io.github.patrickbg.bibliotecaapi.dominio.citacao.dto.NovaCitacaoForm;
+import io.github.patrickbg.bibliotecaapi.dominio.citacao.model.CitacaoEntity;
 import io.github.patrickbg.bibliotecaapi.dominio.livro.dto.*;
 import io.github.patrickbg.bibliotecaapi.dominio.livro.mapper.LivroMapper;
 import io.github.patrickbg.bibliotecaapi.dominio.livro.model.*;
@@ -287,4 +289,41 @@ public class LivroService {
         livroRepository.save(livro);
         return livroMapper.toDetalhes(livro);
     }
+
+    @Transactional
+    public LivroDetalhes adicionarCitacao(UUID livroId, NovaCitacaoForm form) {
+        LivroEntity livro = livroRepository.findById(livroId)
+                .orElseThrow(() -> new RegistroNaoEncontradoException("Livro não encontrado."));
+
+        if(form.pagina() != null && livro.getPaginasTotais() != null && form.pagina() > livro.getPaginasTotais()){
+            throw new ValidationException(List.of(
+                    new CampoInvalido("pagina", "A pagina não pode ser maior que o total do livro (" + livro.getPaginasTotais() + ").")
+            ));
+        }
+
+        CitacaoEntity citacao = new CitacaoEntity();
+        citacao.setLivro(livro);
+        citacao.setTexto(form.texto().trim());
+        citacao.setPagina(form.pagina());
+
+        livro.getCitacoes().add(citacao);
+        livroRepository.save(livro);
+
+        return livroMapper.toDetalhes(livro);
+    }
+
+    @Transactional
+    public LivroDetalhes removerCitacao(UUID livroId, UUID citacaoId){
+        LivroEntity livro = livroRepository.findById(livroId)
+                .orElseThrow(() -> new RegistroNaoEncontradoException("Livro não encontrado."));
+
+        boolean removida = livro.getCitacoes().removeIf(citacao -> citacao.getId().equals(citacaoId));
+        if(!removida){
+            throw new RegistroNaoEncontradoException("Citação não encontrada neste livro.");
+        }
+
+        livroRepository.save(livro);
+        return livroMapper.toDetalhes(livro);
+    }
+
 }

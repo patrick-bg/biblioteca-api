@@ -405,3 +405,77 @@ textarea.form-control {
     padding: 18px 20px;
   }
 }
+
+/* Lista e Cards de Citações */
+.citacoes-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--borda-sutil);
+}
+
+.citacao-card {
+  margin: 0;
+  background-color: var(--bg-superficie-alt);
+  border: 1px solid var(--borda-sutil);
+  border-left: 4px solid var(--amarelo);
+  border-radius: 8px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 2px 8px var(--sombra);
+}
+
+.citacao-texto {
+  margin: 0;
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--texto-principal);
+  white-space: pre-line;
+}
+
+.citacao-rodape {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 8px;
+  border-top: 1px solid var(--borda-sutil);
+}
+
+.citacao-pagina {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--texto-secundario);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  i {
+    color: var(--amarelo);
+  }
+}
+
+/* Botão de excluir padronizado com as telas de listagem */
+.btn-action.delete {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  background-color: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: #ef4444;
+    border-color: #ef4444;
+    color: #ffffff;
+  }
+}

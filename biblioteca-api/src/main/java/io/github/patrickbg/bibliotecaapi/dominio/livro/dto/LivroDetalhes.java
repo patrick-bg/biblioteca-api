@@ -1,5 +1,6 @@
 package io.github.patrickbg.bibliotecaapi.dominio.livro.dto;
 
+import io.github.patrickbg.bibliotecaapi.dominio.citacao.dto.CitacaoResumo;
 import io.github.patrickbg.bibliotecaapi.dominio.livro.model.FormatoLivro;
 import io.github.patrickbg.bibliotecaapi.dominio.livro.model.GeneroLivro;
 import io.github.patrickbg.bibliotecaapi.dominio.livro.model.IdiomaLivro;
@@ -32,6 +33,7 @@ public record LivroDetalhes(
         String sagaNome,
         Integer volumeSaga,
         String resenha,
-        List<SessaoLeituraResumo> sessoes
+        List<SessaoLeituraResumo> sessoes,
+        List<CitacaoResumo> citacoes
 ) {
 }

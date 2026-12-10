@@ -5,8 +5,8 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { EnumLabelPipe } from '../../common/components/enum-label.pipe';
 import { AutorService } from '../autor-service';
 import { ToastrService } from 'ngx-toastr';
-import { catchError, Observable, of, switchMap } from 'rxjs';
-import { DetalhesAutor, LivroResumoAutor } from '../dados-autor';
+import { catchError, Observable, of, switchMap, tap } from 'rxjs';
+import { CitacaoResumo, DetalhesAutor, LivroResumoAutor } from '../dados-autor';
 
 @Component({
   selector: 'app-detalhes-autor',
@@ -19,7 +19,7 @@ export class DetalhesAutores implements OnInit {
   private router = inject(Router);
   private service = inject(AutorService);
   private toast = inject(ToastrService);
-
+  citacaoAtual : CitacaoResumo | null = null;
   autor$!: Observable<DetalhesAutor | null>;
 
   ngOnInit(): void {
@@ -37,7 +37,8 @@ export class DetalhesAutores implements OnInit {
             return of(null);
           })
         );
-      })
+      }),
+      tap((autor) => this.sortearCitacao(autor?.citacoes))
     );
   }
 
@@ -86,5 +87,23 @@ export class DetalhesAutores implements OnInit {
     }
     return idade;
   }
+
+  sortearCitacao(citacoes? : CitacaoResumo[] | null) : void {
+    if(!citacoes || citacoes.length === 0) {
+      this.citacaoAtual = null;
+      return;
+    }
+
+    if(citacoes.length === 1) {
+      this.citacaoAtual = citacoes[0];
+      return;
+    }
+
+    // Lógica para evitar repetições, caso houver mais de uma citação
+    const opcoes = citacoes.filter((c) => c.id !== this.citacaoAtual?.id);
+    const indice = Math.floor(Math.random() * opcoes.length);
+    this.citacaoAtual = opcoes[indice];
+  }
+
 
 }

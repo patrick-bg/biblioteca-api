@@ -43,7 +43,7 @@ export class DetalhesLivros{
     volumeSaga?: number | null;
     resenha?: string | null;
     sessoes?: SessaoLeituraResumo[];
-
+    citacoes?: CitacaoResumo[];
 }
 
 export class FiltroLivro{
@@ -81,4 +81,12 @@ export interface SessaoLeituraResumo {
   paginaFinal: number;
   paginasLidasSessao: number;
   comentario?: string | null;
+}
+
+export interface CitacaoResumo{
+    id: string;
+    texto: string;
+    pagina?: number | null;
+    livroId: string;
+    livroTitulo: string;
 }

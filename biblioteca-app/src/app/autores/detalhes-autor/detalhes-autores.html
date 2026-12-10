@@ -73,6 +73,33 @@
                 </div>
              </div>
 
+             @if (citacaoAtual; as citacao) {
+                <section class="citacao-destaque-panel">
+                    <div class="citacao-destaque-topo">
+                    <span class="citacao-label">
+                        <i class="fa-solid fa-quote-left"></i> Citação em Destaque
+                    </span>
+
+                    @if ((autor.citacoes?.length ?? 0) > 1) {
+                        <button type="button" class="btn-secondary btn-sm" (click)="sortearCitacao(autor.citacoes)">
+                        <i class="fa-solid fa-shuffle"></i> Outra citação
+                        </button>
+                    }
+                    </div>
+
+                    <blockquote class="citacao-destaque-texto">
+                    “{{ citacao.texto }}”
+                    </blockquote>
+
+                    <div class="citacao-destaque-fonte">
+                    — <strong (click)="abrirDetalhesLivro(citacao.livroId)">{{ citacao.livroTitulo }}</strong>
+                    @if (citacao.pagina) {
+                        <span>, pág. {{ citacao.pagina }}</span>
+                    }
+                    </div>
+                </section>
+}
+
              <!-- Vitrine de livros -->
               <div class="chart-panel">
                 <div class="chart-header">

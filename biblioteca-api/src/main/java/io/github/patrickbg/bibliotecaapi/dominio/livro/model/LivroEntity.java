@@ -1,6 +1,7 @@
 package io.github.patrickbg.bibliotecaapi.dominio.livro.model;
 
 import io.github.patrickbg.bibliotecaapi.dominio.autor.model.AutorEntity;
+import io.github.patrickbg.bibliotecaapi.dominio.citacao.model.CitacaoEntity;
 import io.github.patrickbg.bibliotecaapi.dominio.saga.model.SagaEntity;
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -98,6 +99,10 @@ public class LivroEntity {
     @OneToMany(mappedBy = "livro", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("dataLeitura DESC, dataCriacao DESC")
     private List<SessaoLeituraEntity> sessoes = new ArrayList<>();
+
+    @OneToMany(mappedBy = "livro", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OrderBy("pagina ASC, dataCriacao DESC")
+    private List<CitacaoEntity> citacoes = new ArrayList<>();
 
     @PrePersist
     @PreUpdate

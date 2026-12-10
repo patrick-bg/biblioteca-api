@@ -2,6 +2,7 @@ package io.github.patrickbg.bibliotecaapi.dominio.livro;
 
 import io.github.patrickbg.bibliotecaapi.dominio.autor.AutorService;
 import io.github.patrickbg.bibliotecaapi.dominio.autor.dto.AutorDetalhes;
+import io.github.patrickbg.bibliotecaapi.dominio.citacao.dto.NovaCitacaoForm;
 import io.github.patrickbg.bibliotecaapi.dominio.livro.dto.*;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -63,5 +64,20 @@ public class CadastroLivroController {
         return ResponseEntity.ok(livroService.salvarResenha(id, form));
     }
 
+    @PostMapping("{id}/citacoes")
+    public ResponseEntity<LivroDetalhes> adicionarCitacao(
+            @PathVariable UUID id,
+            @RequestBody @Valid NovaCitacaoForm form
+    ){
+        return ResponseEntity.ok(livroService.adicionarCitacao(id, form));
+    }
+
+    @DeleteMapping("{id}/citacoes/{citacaoId}")
+    public ResponseEntity<LivroDetalhes> removerCitacao(
+            @PathVariable UUID id,
+            @PathVariable UUID citacaoId
+    ){
+        return ResponseEntity.ok(livroService.removerCitacao(id, citacaoId));
+    }
 
 }

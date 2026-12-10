@@ -226,7 +226,74 @@
         </section>
       }
 
-      <!-- 4. Histórico de Sessões de Leitura (Timeline) -->
+      <!-- 4. Citações Favoritas do Livro -->
+      <section class="secao-card">
+        <div class="secao-header">
+          <div>
+            <h2>Citações Favoritas</h2>
+            <span>{{ livro.citacoes?.length ?? 0 }} trecho(s) salvo(s)</span>
+          </div>
+        </div>
+
+        <form [formGroup]="formCitacao" (ngSubmit)="adicionarCitacao(livro)" class="sessao-form">
+          <div class="form-group">
+            <label for="textoCitacao">Trecho / Citação *</label>
+            <textarea
+              id="textoCitacao"
+              rows="3"
+              formControlName="texto"
+              placeholder="Digite a frase ou trecho marcante do livro..."
+              class="form-control">
+            </textarea>
+          </div>
+
+          <div class="form-row" style="align-items: flex-end;">
+            <div class="form-group" style="max-width: 180px;">
+              <label for="paginaCitacao">Página (opcional)</label>
+              <input
+                id="paginaCitacao"
+                type="number"
+                min="1"
+                [max]="livro.paginasTotais"
+                formControlName="pagina"
+                placeholder="Ex: 142"
+                class="form-control"
+              />
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary" [disabled]="formCitacao.invalid">
+                <i class="fa-solid fa-quote-left"></i> Salvar Citação
+              </button>
+            </div>
+          </div>
+        </form>
+
+        @if (livro.citacoes && livro.citacoes.length > 0) {
+          <div class="citacoes-lista">
+            @for (citacao of livro.citacoes; track citacao.id) {
+              <blockquote class="citacao-card">
+                <p class="citacao-texto">“{{ citacao.texto }}”</p>
+                <footer class="citacao-rodape">
+                  <span class="citacao-pagina">
+                    <i class="fa-regular fa-bookmark"></i>
+                    {{ citacao.pagina ? 'Página ' + citacao.pagina : 'Sem página informada' }}
+                  </span>
+                  <button
+                    type="button"
+                    class="btn-action delete"
+                    title="Excluir citação"
+                    (click)="removerCitacao(livro, citacao.id)">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </footer>
+              </blockquote>
+            }
+          </div>
+        }
+      </section>
+
+      <!-- 5. Histórico de Sessões de Leitura (Timeline) -->
       <section class="secao-card">
         <div class="secao-header">
           <div>

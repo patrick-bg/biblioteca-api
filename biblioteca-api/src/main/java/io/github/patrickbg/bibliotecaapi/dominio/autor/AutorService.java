@@ -10,6 +10,8 @@ import io.github.patrickbg.bibliotecaapi.dominio.autor.model.AutorEntity;
 import io.github.patrickbg.bibliotecaapi.dominio.autor.model.GeneroAutor;
 import io.github.patrickbg.bibliotecaapi.dominio.autor.model.PaisOrigemAutor;
 import io.github.patrickbg.bibliotecaapi.dominio.autor.model.StatusAutor;
+import io.github.patrickbg.bibliotecaapi.dominio.citacao.CitacaoRepository;
+import io.github.patrickbg.bibliotecaapi.dominio.citacao.dto.CitacaoResumo;
 import io.github.patrickbg.bibliotecaapi.dominio.livro.LivroRepository;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -43,6 +45,9 @@ public class AutorService {
     @Autowired
     private AutorMapper mapper;
 
+    @Autowired
+    private CitacaoRepository citacaoRepository;
+
     public AutorDetalhes criar(AutorForm form){
         var result = validator.validar(form, null);
 
@@ -56,9 +61,27 @@ public class AutorService {
 
     @Transactional(readOnly = true)
     public AutorDetalhes obterDetalhes(UUID id){
-        return autorRepository.findById(id)
-                .map(mapper::toDetalhes)
-                .orElseThrow(RegistroNaoEncontradoException::new);
+        AutorEntity autor = autorRepository.findById(id)
+                .orElseThrow(() -> new RegistroNaoEncontradoException("Autor não encontrado."));
+
+        AutorDetalhes base = autorMapper.toDetalhes(autor);
+        List<CitacaoResumo> citacoes = citacaoRepository.findByAutorId(id)
+                .stream()
+                .map(autorMapper::toCitacaoResumo)
+                .toList();
+
+        return new AutorDetalhes(
+                base.id(),
+                base.nome(),
+                base.dataNascimento(),
+                base.dataFalecimento(),
+                base.statusAutor(),
+                base.generoAutor(),
+                base.paisOrigem(),
+                base.foto(),
+                base.livros(),
+                citacoes
+        );
     }
 
     public void atualizar(UUID id, @Valid AutorForm dadosAtualizados) {
