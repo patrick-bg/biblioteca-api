@@ -2,17 +2,24 @@
 
 <main class="content">
   <!-- Barra superior com filtro de ano -->
-    <div class="filter-bar">
-      <label class="metric-label" for="anoSelect">Ano de referência:</label>
-      <select
-        class="filter-select"
-        id="anoSelect"
-        [(ngModel)]="anoSelecionado"
-        (ngModelChange)="aoMudarAno($event)">
-        @for (ano of anosDisponiveis; track ano) {
-          <option [value]="ano">{{ ano }}</option>
-        }
-      </select>
+    <div class="filter-bar" style="justify-content: space-between;">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <label class="metric-label" for="anoSelect">Ano de referência:</label>
+        <select
+          class="filter-select"
+          id="anoSelect"
+          [(ngModel)]="anoSelecionado"
+          (ngModelChange)="aoMudarAno($event)">
+          @for (ano of anosDisponiveis; track ano) {
+            <option [value]="ano">{{ ano }}</option>
+          }
+        </select>
+      </div>
+
+      <button type="button" class="btn-secondary" routerLink="/paginas/estatisticas">
+        <i class="fa-solid fa-chart-bar"></i> Ver Gráficos e Rankings
+      </button>
+
     </div>
 
   @if (erro) {
@@ -124,7 +131,7 @@
             <p>Nenhum livro finalizado em {{ dashboard.ano }}</p>
           </div>
         } @else {
-          <div class="books-shelf">
+          <div class="books-shelf books-shelf-horizontal">
             @for (livro of dashboard.leiturasFinalizadasNoAno; track livro.id) {
               <div class="book-card"  (click)="abrirDetalhes(livro.id)" >
                 <div class="book-cover-wrapper">
@@ -151,7 +158,7 @@
        </div>
      </section>
 
-     <!-- 2. Vitrine de Livros: Leituras atuais e finalizadas no ano -->
+     <!-- 3. Vitrine de Livros: Favoritos e backlog -->
 
      <section class="charts-grid books-section">
       <!-- Card: Livros Nota 5 (Favoritos)-->
@@ -226,297 +233,13 @@
       </div>
      </section>
 
-    <!-- 3. Grid de Detalhes Anuais e Estante -->
-    <section class="charts-grid">
-      <!-- Autores mais lidos no ano -->
-      <div class="metric-card metric-card-reading">
-        <div class="chart-header">
-          <h2>Autores mais lidos </h2>
-          <span>({{ dashboard.ano }})</span>
-        </div>
-
-          @if (dashboard.autoresMaisLidosNoAno.length === 0) {
-            <p class="empty-state">Nenhum livro concluído neste ano.</p>
-          } @else {
-              @for (autor of dashboard.autoresMaisLidosNoAno; track autor.autorId) {
-                <div class="comparison-chart">
-                  <div class="comparison-row">
-                    <div class="comparison-label">
-                      <span>{{ autor.nome}}</span>
-                      <strong> {{ autor.livrosLidos}}</strong>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="bar-track">
-                  <div class="bar-fill completed"
-                    [style.width.%]="percentual(autor.livrosLidos, dashboard.resumo.lidos)">
-
-                  </div>
-                </div>
-              }
-          }
-      </div>
-
-      <!-- Gêneros mais lidos no ano -->
-      <div class="metric-card metric-card-reading">
-        <div class="chart-header">
-          <h2>Lidos por gênero</h2>
-          <span>({{ dashboard.ano }})</span>
-        </div>
-        @if (dashboard.lidosPorGeneroNoAno.length === 0) {
-          <p class="empty-state">Nenhum gênero registrado neste ano.</p>
-        } @else {
-            @for (item of dashboard.lidosPorGeneroNoAno; track item.genero) {
-              <div class="comparison-chart">
-                  <div class="comparison-row">
-                    <div class="comparison-label">
-                      <span>{{ item.genero | enumLabel}}</span>
-                      <strong> {{ item.lidos}}</strong>
-                    </div>
-                  </div>
-                </div>
-                <div class="bar-track">
-                  <div class="bar-fill completed"
-                    [style.width.%]="percentual(item.lidos, dashboard.resumo.lidos)">
-                  </div>
-                </div>
-            }
-          
-        }
-      </div>
-      
-      <!-- Estante por Gênero -->
-      <div class="metric-card metric-card-reading">
-        <div class="chart-header">
-          <h2>Estante por gênero</h2>
-          <span>GERAL</span>
-        </div>
-        
-          @for (item of dashboard.estantePorGenero; track item.categoria) {
-            <div class="comparison-chart">
-                  <div class="comparison-row">
-                    <div class="comparison-label">
-                      <span>{{ item.categoria | enumLabel}}</span>
-                      <strong> {{ item.quantidade}}</strong>
-                    </div>
-                  </div>
-                </div>
-                <div class="bar-track">
-                  <div class="bar-fill completed"
-                    [style.width.%]="percentual(item.quantidade, (dashboard.resumo.lidos + dashboard.resumo.backlog + dashboard.resumo.lendo))">
-                  </div>
-                </div>
-          }
-      </div>
-
-      <!-- Estante por País do Autor -->
-      <div class="metric-card metric-card-reading">
-        <div class="chart-header">
-          <h2>Estante por país do autor</h2>
-          <span>GERAL</span>
-        </div>
-        
-          @for (item of dashboard.estantePorPaisAutor; track item.categoria) {
-            <div class="comparison-chart">
-                  <div class="comparison-row">
-                    <div class="comparison-label">
-                      <span>{{ item.categoria | enumLabel}}</span>
-                      <strong> {{ item.quantidade}}</strong>
-                    </div>
-                  </div>
-                </div>
-                <div class="bar-track">
-                  <div class="bar-fill completed"
-                    [style.width.%]="percentual(item.quantidade, (dashboard.resumo.lidos + dashboard.resumo.backlog + dashboard.resumo.lendo))">
-                  </div>
-                </div>
-          }
-        
-      </div>
-
-      <!-- Estante por Formato -->
-      <div class="metric-card metric-card-reading">
-        <div class="chart-header">
-          <h2>Estante por formato</h2>
-          <span>GERAL</span>
-        </div>
-        
-          @for (item of dashboard.estantePorFormato; track item.categoria) {
-            <div class="comparison-chart">
-                  <div class="comparison-row">
-                    <div class="comparison-label">
-                      <span>{{ item.categoria | enumLabel}}</span>
-                      <strong> {{ item.quantidade}}</strong>
-                    </div>
-                  </div>
-                </div>
-                <div class="bar-track">
-                  <div class="bar-fill completed"
-                    [style.width.%]="percentual(item.quantidade, (dashboard.resumo.lidos + dashboard.resumo.backlog + dashboard.resumo.lendo))">
-                  </div>
-                </div>
-          }
-        
-      </div>
-
-      <!-- Estante por Idioma -->
-      <div class="metric-card metric-card-reading">
-        <div class="chart-header">
-          <h2>Estante por idioma</h2>
-          <span>GERAL</span>
-        </div>
-        
-          @for (item of dashboard.estantePorIdioma; track item.categoria) {
-            <div class="comparison-chart">
-                  <div class="comparison-row">
-                    <div class="comparison-label">
-                      <span>{{ item.categoria | enumLabel}}</span>
-                      <strong> {{ item.quantidade}}</strong>
-                    </div>
-                  </div>
-                </div>
-                <div class="bar-track">
-                  <div class="bar-fill completed"
-                    [style.width.%]="percentual(item.quantidade, (dashboard.resumo.lidos + dashboard.resumo.backlog + dashboard.resumo.lendo))">
-                  </div>
-                </div>
-          }
-        
-      </div>
-
-      <!-- Estante por Gênero do Autor -->
-      <div class="metric-card metric-card-reading">
-        <div class="chart-header">
-          <h2>Estante por gênero do autor</h2>
-          <span>GERAL</span>
-        </div>
-        
-          @for (item of dashboard.estantePorGeneroAutor; track item.categoria) {
-            <div class="comparison-chart">
-              <div class="comparison-row">
-                <div class="comparison-label">
-                  <span>{{ item.categoria | enumLabel}}</span>
-                  <strong> {{ item.quantidade}}</strong>
-                </div>
-              </div>
-            </div>
-
-            <div class="bar-track">
-              <div class="bar-fill completed"
-                    [style.width.%]="percentual(item.quantidade, (dashboard.resumo.lidos + dashboard.resumo.backlog + dashboard.resumo.lendo))">
-              </div>
-            </div>
-          }
-      </div>
-
-      <!-- Ranking autores na estante -->
-      <div class="metric-card metric-card-reading">
-        <div class="chart-header">
-          <h2>Ranking de autores na estante</h2>
-          <span>GERAL</span>
-        </div>
-        
-          @for (autor of dashboard.autoresNaEstante; track autor.autorId) {
-            <div class="comparison-chart">
-              <div class="comparison-row">
-                <div class="comparison-label">
-                  <span>{{ autor.nome }}</span>
-                  <strong> {{ autor.livrosLidos}}</strong>
-                </div>
-              </div>
-            </div>
-
-            <div class="bar-track">
-              <div class="bar-fill completed"
-                    [style.width.%]="calcularPercentualBarra(autor.livrosLidos, (dashboard.autoresNaEstante))">
-              </div>
-            </div>
-          }
-      </div>
-
-      <!-- Ranking editoras na estante -->
-      <div class="metric-card metric-card-reading">
-        <div class="chart-header">
-          <h2>Ranking de editoras na estante</h2>
-          <span>GERAL</span>
-        </div>
-        
-          @for (item of dashboard.estantePorEditora; track item.editora) {
-            <div class="comparison-chart">
-              <div class="comparison-row">
-                <div class="comparison-label">
-                  <span>{{ item.editora }}</span>
-                  <strong> {{ item.quantidade}}</strong>
-                </div>
-              </div>
-            </div>
-
-            <div class="bar-track">
-              <div class="bar-fill completed"
-                    [style.width.%]="calcularPercentualBarra(item.quantidade, (dashboard.estantePorEditora))">
-              </div>
-            </div>
-          }
-      </div>
-
-      <!-- Anos com mais livros publicados -->
-      <div class="metric-card metric-card-reading">
-        <div class="chart-header">
-          <h2>Anos com mais livros publicados na estante</h2>
-          <span>GERAL</span>
-        </div>
-        
-          @for (item of dashboard.anosComLivrosPublicados; track item.ano) {
-            <div class="comparison-chart">
-              <div class="comparison-row">
-                <div class="comparison-label">
-                  <span>{{ item.ano }}</span>
-                  <strong> {{ item.quantidade}}</strong>
-                </div>
-              </div>
-            </div>
-
-            <div class="bar-track">
-              <div class="bar-fill completed"
-                    [style.width.%]="calcularPercentualBarra(item.quantidade, (dashboard.anosComLivrosPublicados))">
-              </div>
-            </div>
-          }
-      </div>
-
-      <!-- Anos com livros mais lidos -->
-      <div class="metric-card metric-card-reading">
-        <div class="chart-header">
-          <h2>Anos com livros mais lidos</h2>
-          <span>GERAL</span>
-        </div>
-        
-          @for (item of dashboard.anosComLivrosMaisLidos; track item.ano) {
-            <div class="comparison-chart">
-              <div class="comparison-row">
-                <div class="comparison-label">
-                  <span>{{ item.ano }}</span>
-                  <strong> {{ item.quantidade}}</strong>
-                </div>
-              </div>
-            </div>
-
-            <div class="bar-track">
-              <div class="bar-fill completed"
-                    [style.width.%]="calcularPercentualBarra(item.quantidade, (dashboard.anosComLivrosMaisLidos))">
-              </div>
-            </div>
-          }
-      </div>
-    </section>
-
+      <!-- 4. Resumo Geral de Sagas (KPIs) -->
       @if (resumoSagas$ | async; as dadosSagas) {
-    <!-- 1. Grid de Cards de Métricas de Sagas -->
+    <!-- Grid de Cards de Métricas de Sagas -->
     <section class="dashboard-grid" style="margin-top: 22px;">
       <div class="metric-card metric-card-goal">
         <span class="metric-label">Total de Sagas</span>
-        <strong>{{ dadosSagas.totalSagas }} saga(s)</strong>
+        <strong [routerLink]="['/paginas/listagem-sagas']">{{ dadosSagas.totalSagas }} saga(s)</strong>
         <small>{{ dadosSagas.sagasFinalizadas }} finalizadas • {{ dadosSagas.sagasEmAndamento }} em andamento</small>
       </div>
 
@@ -552,86 +275,15 @@
         </div>
 
         @if (dadosSagas.sagaMelhorAvaliada?.urlCapa; as capaMelhor) {
-          <img [src]="capaMelhor" [alt]="dadosSagas.sagaMelhorAvaliada?.nome" class="metric-card-cover" />
+          <img 
+            [src]="capaMelhor" 
+            [alt]="dadosSagas.sagaMelhorAvaliada?.nome" 
+            class="metric-card-cover"
+             />
         }
       </div>
     </section>
 
-    <!-- 2. Painéis: Top 10 Progresso por Saga e Top 15 Autores por Sagas -->
-    <section class="charts-grid" style="margin-bottom: 22px;">
-      
-      <!-- Painel Esquerdo: Top 10 Progresso de Leitura (%) por Saga -->
-      <div class="chart-panel metric-card-goal">
-        <div class="chart-header">
-          <div>
-            <h2>Progresso por Saga (Top 10)</h2>
-            <span>Exibindo até 10 de {{ dadosSagas.progressoSagas.length }} saga(s)</span>
-          </div>
-        </div>
-
-        @if (dadosSagas.progressoSagas.length === 0) {
-          <div class="empty-state">
-            <p>Nenhuma saga cadastrada ainda.</p>
-          </div>
-        } @else {
-          <div class="comparison-chart">
-            @for (saga of (dadosSagas.progressoSagas | slice:0:10); track saga.id) {
-              <div class="comparison-row">
-                <div class="comparison-label">
-                  <span>{{ saga.nome }} ({{ saga.autorNome }})</span>
-                  <strong>
-                    {{ saga.livrosLidos }}/{{ saga.livrosPrevistos ?? saga.livrosCadastrados }} livros ({{ saga.percentualConcluido }}%)
-                  </strong>
-                </div>
-                <div class="bar-track">
-                  <div class="bar-fill category" [style.width.%]="saga.percentualConcluido"></div>
-                </div>
-                <small style="color: var(--texto-secundario); font-size: 12px;">
-                  {{ saga.paginasLidas | number }} de {{ saga.totalPaginas | number }} páginas lidas
-                  @if (saga.notaMedia) {
-                    • ★ {{ saga.notaMedia | number:'1.1-1' }}
-                  }
-                </small>
-              </div>
-            }
-          </div>
-        }
-      </div>
-
-      <!-- Painel Direito: Top 15 Relação Autor x Sagas -->
-      <div class="chart-panel metric-card-goal">
-        <div class="chart-header">
-          <div>
-            <h2>Autores por Sagas (Top 15)</h2>
-            <span>Páginas e volumes lidos em sagas</span>
-          </div>
-        </div>
-
-        @if (dadosSagas.rankingAutoresSagas.length === 0) {
-          <div class="empty-state">
-            <p>Nenhum autor vinculado a sagas.</p>
-          </div>
-        } @else {
-          <div class="category-chart">
-            @for (autor of (dadosSagas.rankingAutoresSagas | slice:0:15); track autor.autorId) {
-              <div class="category-row">
-                <div class="category-label">
-                  <span>{{ autor.autorNome }} ({{ autor.quantidadeSagas }} saga(s))</span>
-                  <strong>{{ autor.totalPaginasEmSagas | number }} págs. ({{ autor.livrosEmSagasLidos }} lidos)</strong>
-                </div>
-                <div class="bar-track">
-                  <div 
-                    class="bar-fill category" 
-                    [style.width.%]="(autor.totalPaginasEmSagas / (dadosSagas.rankingAutoresSagas[0].totalPaginasEmSagas || 1)) * 100">
-                  </div>
-                </div>
-              </div>
-            }
-          </div>
-        }
-      </div>
-
-    </section>
   }
   } @else if (!erro) {
     <p class="loading-state">Carregando dados do dashboard...</p>

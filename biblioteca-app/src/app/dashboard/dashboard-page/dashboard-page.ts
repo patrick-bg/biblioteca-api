@@ -5,13 +5,12 @@ import { Dashboard, DashboardSagasResponse } from '../dados-dashboard';
 import { Header } from '../../common/components/header/header';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
-import { EnumLabelPipe } from '../../common/components/enum-label.pipe';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-dashboard-page',
   standalone: true,
-  imports: [Header, CommonModule, FormsModule, EnumLabelPipe],
+  imports: [Header, CommonModule, FormsModule, RouterLink],
   templateUrl: './dashboard-page.html',
   styleUrl: './dashboard-page.scss',
 })

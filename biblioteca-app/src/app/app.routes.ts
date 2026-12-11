@@ -35,6 +35,11 @@ export const routes: Routes = [
                 component: DashboardPage
             },
             {
+                path: 'estatisticas',
+                loadComponent: () =>
+                    import('./dashboard/estatisticas-page/estatisticas-page').then((m) => m.EstatisticasPage),
+            },
+            {
                 path: 'cadastro-autores',
                 component: CadastroAutor
             },
